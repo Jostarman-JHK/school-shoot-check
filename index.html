@@ -14,7 +14,7 @@ main{max-width:1540px;padding:18px clamp(12px,2.8vw,36px)}main>nav{display:flex;
 <style>#ops-pane input,#ops-pane textarea{font-size:16px}#ops-pane .ops-time{width:5.5em;min-height:44px;padding:6px;border:1px solid #aab7ad;border-radius:8px;background:#fff}.ops-item>label{display:flex;align-items:center;gap:10px;min-height:44px;grid-column:1 / 3;cursor:pointer}.ops-item>label input{width:24px;height:24px;flex:none}.ops-form button,#ops-pane .stamp button{min-height:44px}</style>
 <style>.meal-manual{margin-top:8px}.meal-manual label{display:flex;align-items:center;gap:5px}.meal-manual input{font-size:16px;width:5em;min-height:44px;padding:6px;border:1px solid #aab7ad;border-radius:8px}.meal-manual button{min-height:44px}</style>
 <style>.line.scene-history-line{grid-template-columns:auto minmax(0,1fr)}.scene-filmed{grid-column:1/-1;min-width:0;white-space:nowrap;overflow-x:auto}</style>
-<div id="dates" class="dates"></div><h2 id="heading"></h2><section id="episode-progress" aria-label="부별 촬영 진행률" hidden></section><div id="metrics" class="metrics" aria-live="polite"></div><p id="note" class="hint"></p><div id="message" role="status"></div><dl id="day-facts"></dl><div id="wrap-controls"></div><style>.tablet.single #shoot-left{display:none}#shoot-left{position:sticky;top:12px;min-width:0}#shoot-left .control{position:static}#meals{margin-top:10px;padding:12px}#meals h2{margin:0 0 8px;font-size:18px}.meal+.meal{margin-top:8px;border-top:1px solid #e1e7e2;padding-top:8px}.meal h3{font-size:14px;margin:0 0 5px}.meal-actions,.scene-move{display:flex;gap:5px;flex-wrap:wrap}.meal p{margin:5px 0}.scene-move button{min-width:36px;padding:4px 8px}.scene-fields{display:grid;grid-template-columns:80px minmax(120px,1fr) minmax(160px,2fr) 48px;gap:10px;margin:9px 0}.scene-fields dt{font-size:12px;font-weight:700;color:#365c4c}.scene-fields dd{margin:3px 0;overflow-wrap:anywhere}.scene-fields div:last-child{font-variant-numeric:tabular-nums}@media(max-width:760px){#shoot-left{position:static}.scene-fields{grid-template-columns:1fr 1fr}.scene-fields div:nth-child(3){grid-column:1/-1}}</style><style>#list article>details{margin:10px 0 0;border-top:1px solid #bbcbbf;padding-top:8px}#list article>details>summary{font-weight:740;padding:4px 0}.detail-sheet{background:#fff;border:1px solid #d5dfd6;border-radius:10px;margin:10px 0;padding:12px;color:#1d3228}.detail-sheet h3{font-size:15px;margin:0 0 10px}.detail-sheet h4{font-size:13px;margin:12px 0 6px;color:#355a48}.detail-facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.detail-facts>div{background:#f1f5f2;border-radius:7px;padding:8px;min-width:0}.detail-facts .detail-summary{grid-column:span 2}.detail-facts dt{font-size:12px;font-weight:750;color:#355a48}.detail-facts dd{margin:4px 0 0;line-height:1.45;overflow-wrap:anywhere}.detail-lines{margin:0;padding:0 0 0 25px}.detail-lines li{padding:6px 8px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #e7eee8}.detail-lines li:nth-child(odd){background:#f6f8f6}.detail-lines li::marker{color:#647a6d;font-size:12px}@media(max-width:600px){.detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><div id="tablet" class="tablet"><div id="shoot-left"><aside id="control" class="panel control" aria-label="선택한 씬 체크"></aside><section id="meals" class="panel" aria-label="식사 타임라인"></section></div><div><section id="list" class="panel" aria-label="씬 목록"></section></div></div><style>#day-facts[hidden],#wrap-controls[hidden]{display:none}</style><section id="special-scenes" class="panel" aria-labelledby="special-title"><h2 id="special-title">다음 회차 촬영 · 특이사항</h2><div id="special-list"></div></section><section id="operations" aria-label="촬영 운영"><details open><summary>콜타임 · 팀별 체크</summary><div id="ops-tabs" role="group" aria-label="촬영 운영 탭"></div><div id="ops-pane" class="panel"></div></details></section></div><section id="updates-panel" class="panel" hidden aria-labelledby="updates-heading"><h2 id="updates-heading">업데이트</h2><div class="version-line"><span>앱 현재 버전</span><strong id="app-version"></strong></div><div id="revision-slot"></div><div class="version-line" role="group" aria-label="적용 파일 종류"><button type="button" id="version-schedule" aria-pressed="true">스케줄표</button><button type="button" id="version-scenes" aria-pressed="false">씬정리표</button></div><div class="version-table"><table><thead><tr id="versions-head"></tr></thead><tbody id="schedule-versions"></tbody></table></div></section></main>
+<style>#wrap-controls .source-red{font-size:1.2rem;font-weight:750}</style><div id="dates" class="dates"></div><h2 id="heading"></h2><section id="episode-progress" aria-label="부별 촬영 진행률" hidden></section><div id="metrics" class="metrics" aria-live="polite"></div><p id="note" class="hint"></p><div id="message" role="status"></div><dl id="day-facts"></dl><div id="wrap-controls"></div><style>.tablet.single #shoot-left{display:none}#shoot-left{position:sticky;top:12px;min-width:0}#shoot-left .control{position:static}#meals{margin-top:10px;padding:12px}#meals h2{margin:0 0 8px;font-size:18px}.meal+.meal{margin-top:8px;border-top:1px solid #e1e7e2;padding-top:8px}.meal h3{font-size:14px;margin:0 0 5px}.meal-actions,.scene-move{display:flex;gap:5px;flex-wrap:wrap}.meal p{margin:5px 0}.scene-move button{min-width:36px;padding:4px 8px}.scene-fields{display:grid;grid-template-columns:80px minmax(120px,1fr) minmax(160px,2fr) 48px;gap:10px;margin:9px 0}.scene-fields dt{font-size:12px;font-weight:700;color:#365c4c}.scene-fields dd{margin:3px 0;overflow-wrap:anywhere}.scene-fields div:last-child{font-variant-numeric:tabular-nums}@media(max-width:760px){#shoot-left{position:static}.scene-fields{grid-template-columns:1fr 1fr}.scene-fields div:nth-child(3){grid-column:1/-1}}</style><style>#list article>details{margin:10px 0 0;border-top:1px solid #bbcbbf;padding-top:8px}#list article>details>summary{font-weight:740;padding:4px 0}.detail-sheet{background:#fff;border:1px solid #d5dfd6;border-radius:10px;margin:10px 0;padding:12px;color:#1d3228}.detail-sheet h3{font-size:15px;margin:0 0 10px}.detail-sheet h4{font-size:13px;margin:12px 0 6px;color:#355a48}.detail-facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.detail-facts>div{background:#f1f5f2;border-radius:7px;padding:8px;min-width:0}.detail-facts .detail-summary{grid-column:span 2}.detail-facts dt{font-size:12px;font-weight:750;color:#355a48}.detail-facts dd{margin:4px 0 0;line-height:1.45;overflow-wrap:anywhere}.detail-lines{margin:0;padding:0 0 0 25px}.detail-lines li{padding:6px 8px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #e7eee8}.detail-lines li:nth-child(odd){background:#f6f8f6}.detail-lines li::marker{color:#647a6d;font-size:12px}@media(max-width:600px){.detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><div id="tablet" class="tablet"><div id="shoot-left"><aside id="control" class="panel control" aria-label="선택한 씬 체크"></aside><section id="meals" class="panel" aria-label="식사 타임라인"></section></div><div><section id="list" class="panel" aria-label="씬 목록"></section></div></div><style>#day-facts[hidden],#wrap-controls[hidden]{display:none}</style><section id="special-scenes" class="panel" aria-labelledby="special-title"><h2 id="special-title">다음 회차 촬영 · 특이사항</h2><div id="special-list"></div></section><section id="operations" aria-label="촬영 운영"><details open><summary>콜타임 · 팀별 체크</summary><div id="ops-tabs" role="group" aria-label="촬영 운영 탭"></div><div id="ops-pane" class="panel"></div></details></section></div><section id="updates-panel" class="panel" hidden aria-labelledby="updates-heading"><h2 id="updates-heading">업데이트</h2><div class="version-line"><span>앱 현재 버전</span><strong id="app-version"></strong></div><div id="revision-slot"></div><div class="version-line" role="group" aria-label="적용 파일 종류"><button type="button" id="version-schedule" aria-pressed="true">스케줄표</button><button type="button" id="version-scenes" aria-pressed="false">씬정리표</button></div><div class="version-table"><table><thead><tr id="versions-head"></tr></thead><tbody id="schedule-versions"></tbody></table></div></section></main>
 <script id="ops-data" type="application/json">{}</script><script id="source" type="application/json">{"days":[{"date":"2026-12-07","label":"일정 미등록","rows":[],"placeholder":true}],"scenes":[]}</script>
 <script>const {days,scenes}=JSON.parse(document.getElementById('source').textContent);
 const $=id=>document.getElementById(id);
@@ -225,7 +225,13 @@ function renderMeals(day){
  panel.replaceChildren(element('h2','식사 타임라인'));
  for(const [key,label] of [['lunch','점심시간'],['dinner','저녁시간']]){
   const storage=day.date+'/'+day.label+'/meal/'+key;
-  const ledger=opsLog[storage]??[];
+  const imported=(day.operations?.meals?.[key]??[]).map(({start,end})=>{
+   const begin=new Date(day.date+'T'+start+':00');
+   const finish=new Date(day.date+'T'+end+':00');
+   if(finish<begin)finish.setDate(finish.getDate()+1);
+   return {start:begin.toISOString(),end:finish.toISOString()};
+  });
+  const ledger=opsLog[storage]??imported;
   const running=ledger.at(-1)?.end===null;
   const section=element('section','','meal');
   section.append(element('h3',label));
@@ -795,7 +801,7 @@ function renderWrap(day,source,base){
  const box=$('wrap-controls');
  box.replaceChildren();
  const key=base+'/shoot-wrap';
- const actual=opsLog[key]??(day.operations?null:verifiedWrap[day.date]);
+ const actual=opsLog[key]??source.actualEnd??verifiedWrap[day.date];
  const title=element('strong','실제 촬영 종료');
  const display=element('span',actual||'미입력',actual?'source-red':'hint');
  const form=element('form','','wrap-form');
@@ -842,7 +848,7 @@ function renderWrap(day,source,base){
  }
 }
 
-const appVersion='iPad 웹앱 2.0';
+const appVersion='iPad 웹앱 2.1';
 function initialScheduleSource(day){
  if(day.label==='야외 19회차')return '학교 19회 수정.pdf';
  if(/^야외 2[0-9]회차$/.test(day.label))return '예정표 12.06 V.3';
@@ -1048,7 +1054,10 @@ render();async function parseHwpUpload(file){
      const next=get(i+1);
      if(label==='현장집결'&&time.test(next))day.operations.arrival=next;
      if(/^(별관|숙소)출발$/.test(label)&&time.test(next)){day.operations.departure=next;day.operations.departureLabel=c.text.join(' ');}
-     if(label==='촬영종료'&&time.test(next))day.operations.end=next;
+     if(label==='촬영종료'&&time.test(next)){
+      day.operations.end=next;
+      if(cells.get(i+1).red.size)day.operations.actualEnd=next;
+     }
     }
    }
    const ep=get(0),no=get(1);
@@ -1076,6 +1085,14 @@ render();async function parseHwpUpload(file){
     cell={fill:dv.getUint16(32,true),text:[],red:new Set()};table.get(index).set(col,cell);
    }else if(tag===67){
     const text=decode(b);
+    const meal=day&&text.match(/^[<\[]?\s*(?:\uC774\uB3D9\s*\uBC0F\s*)?(\uC810\uC2EC|\uC800\uB141)\s*(?:\uC2DD\uC0AC|\uC2DC\uAC04)?\s*[>\]]?\s*((?:[01]?\d|2[0-3]):[0-5]\d)\s*[~\uFF5E\u2013-]\s*(?:\uC775\uC77C\s*)?((?:[01]?\d|2[0-3]):[0-5]\d)/);
+    if(meal){
+     const meals=day.operations.meals??={};
+     const key=meal[1]==='\uC810\uC2EC'?'lunch':'dinner';
+     const start=meal[2].padStart(5,'0'),end=meal[3].padStart(5,'0');
+     const entries=meals[key]??=[];
+     if(!entries.some(entry=>entry.start===start&&entry.end===end))entries.push({start,end});
+    }
     if(level<=tableLevel)cell=null;
     if(/☆☆\s*남은 분량\s*☆☆/.test(text)){finishTable();stopped=true;break;}
     const head=text.match(/^야외\s*(\d+회차|Test)\b/i)??text.match(/^야외\s*(\d+회차)$/);
