@@ -16,7 +16,14 @@ main{max-width:1540px;padding:18px clamp(12px,2.8vw,36px)}main>nav{display:flex;
 <style>.line.scene-history-line{grid-template-columns:auto minmax(0,1fr)}.scene-filmed{grid-column:1/-1;min-width:0;white-space:nowrap;overflow-x:auto}</style>
 <style>#wrap-controls .source-red{font-size:1.2rem;font-weight:750}</style><style>#episode-progress .progress-overall{grid-column:1/-1;padding:10px 12px;border:1px solid #aab7ad;border-radius:9px;background:#e8f2ea}</style>
 <style>#ops-pane .ops-range{width:8.3em;max-width:100%}.ops-item>.ops-range{grid-column:2}</style>
-<div id="dates" class="dates"></div><h2 id="heading"></h2><section id="episode-progress" aria-label="부별 촬영 진행률" hidden></section><div id="metrics" class="metrics" aria-live="polite"></div><p id="note" class="hint"></p><div id="message" role="status"></div><dl id="day-facts"></dl><div id="wrap-controls"></div><style>.tablet.single #shoot-left{display:none}#shoot-left{position:sticky;top:12px;min-width:0}#shoot-left .control{position:static}#meals{margin-top:10px;padding:12px}#meals h2{margin:0 0 8px;font-size:18px}.meal+.meal{margin-top:8px;border-top:1px solid #e1e7e2;padding-top:8px}.meal h3{font-size:14px;margin:0 0 5px}.meal-actions,.scene-move{display:flex;gap:5px;flex-wrap:wrap}.meal p{margin:5px 0}.scene-move button{min-width:36px;padding:4px 8px}.scene-fields{display:grid;grid-template-columns:80px minmax(120px,1fr) minmax(160px,2fr) 48px;gap:10px;margin:9px 0}.scene-fields dt{font-size:12px;font-weight:700;color:#365c4c}.scene-fields dd{margin:3px 0;overflow-wrap:anywhere}.scene-fields div:last-child{font-variant-numeric:tabular-nums}@media(max-width:760px){#shoot-left{position:static}.scene-fields{grid-template-columns:1fr 1fr}.scene-fields div:nth-child(3){grid-column:1/-1}}</style><style>#list article>details{margin:10px 0 0;border-top:1px solid #bbcbbf;padding-top:8px}#list article>details>summary{font-weight:740;padding:4px 0}.detail-sheet{background:#fff;border:1px solid #d5dfd6;border-radius:10px;margin:10px 0;padding:12px;color:#1d3228}.detail-sheet h3{font-size:15px;margin:0 0 10px}.detail-sheet h4{font-size:13px;margin:12px 0 6px;color:#355a48}.detail-facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.detail-facts>div{background:#f1f5f2;border-radius:7px;padding:8px;min-width:0}.detail-facts .detail-summary{grid-column:span 2}.detail-facts dt{font-size:12px;font-weight:750;color:#355a48}.detail-facts dd{margin:4px 0 0;line-height:1.45;overflow-wrap:anywhere}.detail-lines{margin:0;padding:0 0 0 25px}.detail-lines li{padding:6px 8px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #e7eee8}.detail-lines li:nth-child(odd){background:#f6f8f6}.detail-lines li::marker{color:#647a6d;font-size:12px}@media(max-width:600px){.detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><div id="tablet" class="tablet"><div id="shoot-left"><aside id="control" class="panel control" aria-label="선택한 씬 체크"></aside><section id="meals" class="panel" aria-label="식사 타임라인"></section></div><div><section id="list" class="panel" aria-label="씬 목록"></section></div></div><style>#day-facts[hidden],#wrap-controls[hidden]{display:none}</style><section id="special-scenes" class="panel" aria-labelledby="special-title"><h2 id="special-title">다음 회차 촬영 · 특이사항</h2><div id="special-list"></div></section><section id="operations" aria-label="촬영 운영"><details open><summary>콜타임 · 팀별 체크</summary><div id="ops-tabs" role="group" aria-label="촬영 운영 탭"></div><div id="ops-pane" class="panel"></div></details></section></div><section id="updates-panel" class="panel" hidden aria-labelledby="updates-heading"><h2 id="updates-heading">업데이트</h2><div class="version-line"><span>앱 현재 버전</span><strong id="app-version"></strong></div><div id="revision-slot"></div><div class="version-line" role="group" aria-label="적용 파일 종류"><button type="button" id="version-schedule" aria-pressed="true">스케줄표</button><button type="button" id="version-scenes" aria-pressed="false">씬정리표</button></div><div class="version-table"><table><thead><tr id="versions-head"></tr></thead><tbody id="schedule-versions"></tbody></table></div></section></main>
+<section id="excerpt-tools" hidden></section><style>
+#excerpt-tools{margin:8px 0}.excerpt-dialog{width:min(94vw,940px);max-height:94vh;border:1px solid #aab7ad;border-radius:12px;padding:0}.excerpt-dialog::backdrop{background:#152a2399}
+.excerpt-toolbar{position:sticky;top:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:#ecf3ed;border-bottom:1px solid #becabe}.excerpt-status{flex-basis:100%;margin:0}.excerpt-toolbar label{max-width:100%}.excerpt-toolbar input{max-width:100%}
+.excerpt-paper{background:white;color:#111;padding:clamp(14px,5vw,48px);font-family:serif}.excerpt-paper h1{font-family:system-ui,sans-serif;font-size:clamp(17px,3vw,26px);margin:0 0 24px}.excerpt-paper h2{font-family:system-ui,sans-serif;font-size:16px;margin:23px 0 14px;break-after:avoid}.excerpt-date{background:#caeadb}
+.excerpt-line{display:grid;grid-template-columns:5.3em minmax(0,1fr);gap:.6em;margin:0;line-height:1.6;break-inside:avoid}.excerpt-gap{height:.75em}.excerpt-cut{background:#ffeb42;width:max-content;height:max-content}.excerpt-missing{color:#aa2222}
+@page excerpt{size:A4;margin:18mm 16mm;@bottom-center{content:"- " counter(page) " -"}}
+@media print{body:has(.excerpt-dialog[open])> :not(.excerpt-dialog){display:none!important}.excerpt-dialog[open]{position:static;display:block;width:100%;max-width:none;max-height:none;overflow:visible;border:0;margin:0}.excerpt-dialog::backdrop,.excerpt-toolbar,.excerpt-match{display:none!important}.excerpt-paper{padding:0;page:excerpt}.excerpt-paper h1{font-size:18pt}.excerpt-line{font-size:11pt}}
+</style><div id="dates" class="dates"></div><h2 id="heading"></h2><section id="episode-progress" aria-label="부별 촬영 진행률" hidden></section><div id="metrics" class="metrics" aria-live="polite"></div><p id="note" class="hint"></p><div id="message" role="status"></div><dl id="day-facts"></dl><div id="wrap-controls"></div><style>.tablet.single #shoot-left{display:none}#shoot-left{position:sticky;top:12px;min-width:0}#shoot-left .control{position:static}#meals{margin-top:10px;padding:12px}#meals h2{margin:0 0 8px;font-size:18px}.meal+.meal{margin-top:8px;border-top:1px solid #e1e7e2;padding-top:8px}.meal h3{font-size:14px;margin:0 0 5px}.meal-actions,.scene-move{display:flex;gap:5px;flex-wrap:wrap}.meal p{margin:5px 0}.scene-move button{min-width:36px;padding:4px 8px}.scene-fields{display:grid;grid-template-columns:80px minmax(120px,1fr) minmax(160px,2fr) 48px;gap:10px;margin:9px 0}.scene-fields dt{font-size:12px;font-weight:700;color:#365c4c}.scene-fields dd{margin:3px 0;overflow-wrap:anywhere}.scene-fields div:last-child{font-variant-numeric:tabular-nums}@media(max-width:760px){#shoot-left{position:static}.scene-fields{grid-template-columns:1fr 1fr}.scene-fields div:nth-child(3){grid-column:1/-1}}</style><style>#list article>details{margin:10px 0 0;border-top:1px solid #bbcbbf;padding-top:8px}#list article>details>summary{font-weight:740;padding:4px 0}.detail-sheet{background:#fff;border:1px solid #d5dfd6;border-radius:10px;margin:10px 0;padding:12px;color:#1d3228}.detail-sheet h3{font-size:15px;margin:0 0 10px}.detail-sheet h4{font-size:13px;margin:12px 0 6px;color:#355a48}.detail-facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.detail-facts>div{background:#f1f5f2;border-radius:7px;padding:8px;min-width:0}.detail-facts .detail-summary{grid-column:span 2}.detail-facts dt{font-size:12px;font-weight:750;color:#355a48}.detail-facts dd{margin:4px 0 0;line-height:1.45;overflow-wrap:anywhere}.detail-lines{margin:0;padding:0 0 0 25px}.detail-lines li{padding:6px 8px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #e7eee8}.detail-lines li:nth-child(odd){background:#f6f8f6}.detail-lines li::marker{color:#647a6d;font-size:12px}@media(max-width:600px){.detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><div id="tablet" class="tablet"><div id="shoot-left"><aside id="control" class="panel control" aria-label="선택한 씬 체크"></aside><section id="meals" class="panel" aria-label="식사 타임라인"></section></div><div><section id="list" class="panel" aria-label="씬 목록"></section></div></div><style>#day-facts[hidden],#wrap-controls[hidden]{display:none}</style><section id="special-scenes" class="panel" aria-labelledby="special-title"><h2 id="special-title">다음 회차 촬영 · 특이사항</h2><div id="special-list"></div></section><section id="operations" aria-label="촬영 운영"><details open><summary>콜타임 · 팀별 체크</summary><div id="ops-tabs" role="group" aria-label="촬영 운영 탭"></div><div id="ops-pane" class="panel"></div></details></section></div><section id="updates-panel" class="panel" hidden aria-labelledby="updates-heading"><h2 id="updates-heading">업데이트</h2><div class="version-line"><span>앱 현재 버전</span><strong id="app-version"></strong></div><div id="revision-slot"></div><div class="version-line" role="group" aria-label="적용 파일 종류"><button type="button" id="version-schedule" aria-pressed="true">스케줄표</button><button type="button" id="version-scenes" aria-pressed="false">씬정리표</button></div><div class="version-table"><table><thead><tr id="versions-head"></tr></thead><tbody id="schedule-versions"></tbody></table></div></section></main>
 <script id="ops-data" type="application/json">{}</script><script id="source" type="application/json">{"days":[{"date":"2026-12-07","label":"일정 미등록","rows":[],"placeholder":true}],"scenes":[]}</script>
 <script>const {days,scenes}=JSON.parse(document.getElementById('source').textContent);
 const $=id=>document.getElementById(id);
@@ -472,6 +479,7 @@ function renderAppHeader(){
 function renderList(){
  const day=days[dayIndex];
  const datedRows=orderedShootRows(day);
+ renderExcerptTools(day);
  renderControl(datedRows); if(view==='shoot')renderMeals(day); renderOps(day); renderEpisodeProgress(); renderSpecialScenes(day);
  const rows=view==='shoot'?datedRows:view==='scene'?scenes.filter(row=>row.ep===episode):days.flatMap(dayRows).filter(row=>issues(row).length);
  const status=view==='scene'?sceneStatus:statusOf;
@@ -912,7 +920,7 @@ function renderWrap(day,source,base){
  }
 }
 
-const appVersion='iPad 웹앱 2.4';
+const appVersion='iPad 웹앱 2.5';
 function initialScheduleSource(day){
  if(day.label==='야외 19회차')return '학교 19회 수정.pdf';
  if(/^야외 2[0-9]회차$/.test(day.label))return '예정표 12.06 V.3';
@@ -954,7 +962,142 @@ function renderVersionList(){
 $('version-schedule').onclick=()=>{versionsView='schedule';renderVersionList();};
 $('version-scenes').onclick=()=>{versionsView='scenes';renderVersionList();};
 
-render();async function parseHwpUpload(file){
+
+const scriptKey='school-shoot-script-sources-v1';
+let scriptSources=readStore(scriptKey,{});
+function indexExcerptScenes(paragraphs){
+ const indexed=Object.create(null);
+ let scene=null,part=null,sequence=0,subnumber=0;
+ function add(id,title){
+  const entry={title,lines:[]};
+  indexed[id]=Object.hasOwn(indexed,id)?null:entry;
+  return entry;
+ }
+ for(const {style,text} of paragraphs){
+  const header=text.match(/^#\s*(\d{1,3}[A-Z]?(?:-\d+[A-Z]?)*)\s*[.．]\s*(.+)$/i);
+  if(header||(style===1&&text)){
+   const id=header?header[1].toUpperCase().replace(/^0+(?=\d)/,''):String(++sequence);
+   if(header&&!id.includes('-'))sequence=Number(id.match(/^\d+/)[0]);
+   scene=add(id,header?.[2]??text);scene.id=id;part=null;subnumber=0;continue;
+  }
+  if(!scene)continue;
+  scene.lines.push(text);
+  const sub=text.match(/^#\.?\s*(.+\((?:낮|밤|오전|오후|새벽|아침|저녁|해질녘)[^)]*\)\s*)$/);
+  if(sub&&!/인서트|플래시백|회상/.test(sub[1])){
+   part=add(scene.id+'-'+(++subnumber),sub[1]);continue;
+  }
+  part?.lines.push(text);
+ }
+ return indexed;
+}
+function renderExcerptTools(day){
+ const tools=$('excerpt-tools');
+ tools.hidden=view!=='shoot';
+ tools.replaceChildren();
+ if(tools.hidden||!day||day.placeholder)return;
+ const button=element('button','회차 발췌대본');
+ button.onclick=()=>openExcerpt(day);
+ tools.append(button);
+}
+function openExcerpt(day){
+ const dialog=element('dialog','','excerpt-dialog');
+ const toolbar=element('div','','excerpt-toolbar');
+ const close=element('button','닫기');close.onclick=()=>dialog.close();
+ const print=element('button','인쇄 / PDF 저장');print.onclick=()=>window.print();
+ const sourceLabel=element('label','원본 대본 HWP ');
+ const file=element('input');file.type='file';file.accept='.hwp';file.multiple=true;
+ sourceLabel.append(file);
+ const status=element('p','','excerpt-status');status.setAttribute('role','status');
+ const paper=element('section','','excerpt-paper');
+ const confirmed=new Map();
+ function populate(){
+  paper.replaceChildren();
+  const title=element('h1');
+  const date=new Intl.DateTimeFormat('ko-KR',{month:'2-digit',day:'2-digit',weekday:'short',timeZone:'UTC'}).formatToParts(new Date(day.date));
+  const field=type=>date.find(item=>item.type===type)?.value;
+  title.append(element('mark',field('month')+'월 '+field('day')+'일('+field('weekday')+')','excerpt-date'),document.createTextNode(' <학교 다녀왔습니다> '),element('mark','“'+day.label+'”'),document.createTextNode(' 발췌대본'));
+  paper.append(title);
+  let missing=0;
+  const rows=orderedShootRows(day).filter(row=>statusOf(row)!=='omit');
+  const episodes=[...new Set(rows.map(row=>row.ep))];
+  for(const row of rows){
+   const id=row.no.toUpperCase().replace(/^0+(?=\d)/,'');
+   const source=scriptSources[row.ep];
+   const suggested=source?.scenes?.[id];
+   const normalizePlace=text=>text.split('(')[0].replace(/[^\p{L}\p{N}]/gu,'');
+   const scheduledPlace=normalizePlace(row.place);
+   const originalPlace=normalizePlace(suggested?.title??'');
+   const matchingPlace=scheduledPlace&&originalPlace&&(originalPlace.includes(scheduledPlace)||scheduledPlace.includes(originalPlace));
+   const chosen=confirmed.get(row.key);
+   const script=chosen?source?.scenes?.[chosen]:matchingPlace?suggested:null;
+   const block=element('section');
+   block.append(element('h2',String(row.ep).padStart(2,'0')+'회 #'+String(row.no).padStart(2,'0')+'. '+(script?.title??row.place)));
+   if(!script?.lines.some(line=>line.trim())){
+    missing++;block.append(element('p','원본 확인 필요','excerpt-missing'));
+    if(source){
+     const label=element('label','원본 씬 확인 ','excerpt-match');
+     const select=element('select');
+     select.setAttribute('aria-label',row.ep+'부 '+row.no+'씬 원본 선택');
+     select.append(element('option','원본 씬 선택'));
+     for(const [sceneId,candidate] of Object.entries(source.scenes)){
+      if(!candidate?.lines.some(line=>line.trim()))continue;
+      const option=element('option','#'+sceneId+' '+candidate.title);option.value=sceneId;
+      select.append(option);
+     }
+     select.onchange=()=>{if(source.scenes[select.value]){confirmed.set(row.key,select.value);populate();}};
+     label.append(select);block.append(label);
+    }
+   }else{
+    if(chosen){
+     const change=element('button','원본 씬 다시 선택','excerpt-match');
+     change.onclick=()=>{confirmed.set(row.key,'review');populate();};
+     block.append(change);
+    }
+    for(const line of script.lines){
+     if(!line.trim()){block.append(element('div','','excerpt-gap'));continue;}
+     const match=line.match(/^(\(컷\)|[가-힣A-Za-z0-9/· ]{1,12}(?:\([A-Za-z]+\))?)\t+(.+)$/);
+     const paragraph=element('p','','excerpt-line');
+     const speaker=element('span',match?.[1]??'');
+     if(match?.[1]==='(컷)')speaker.className='excerpt-cut';
+     paragraph.append(speaker,element('span',(match?.[2]??line).replace(/\t/g,' ')));
+     block.append(paragraph);
+    }
+   }
+   paper.append(block);
+  }
+  status.textContent='총 '+rows.length+'씬 · 원본 확인 필요 '+missing+'씬';
+  const names=episodes.filter(ep=>scriptSources[ep]).map(ep=>ep+'부 '+scriptSources[ep].file);
+  if(names.length)status.textContent+=' · '+names.join(' / ');
+  print.disabled=!rows.length;
+ }
+ file.onchange=async()=>{
+  const errors=[],next={...scriptSources};
+  file.disabled=true;
+  try{
+   for(const source of file.files){
+    try{
+     const episode=source.name.match(/(?:^|[^0-9])(0?[1-9]|1[0-9]|20)\s*(?:부|화)(?!\d)/)?.[1];
+     if(!episode||!/\.hwp$/i.test(source.name))throw Error('파일명에 부 번호가 필요합니다.');
+     const scenes=indexExcerptScenes(await parseHwpUpload(source,true));
+     if(!Object.values(scenes).some(scene=>scene?.lines.some(line=>line.trim())))throw Error('씬 제목과 본문을 찾지 못했습니다.');
+     next[Number(episode)]={file:source.name,scenes};
+    }catch(error){errors.push(source.name+' — '+error.message);}
+   }
+   localStorage.setItem(scriptKey,JSON.stringify(next));
+   scriptSources=next;
+   confirmed.clear();populate();
+  }catch{errors.push('이 기기에 대본을 저장하지 못했습니다.');}
+  if(errors.length)status.textContent+=' · '+errors.join(' / ');
+  file.disabled=false;file.value='';
+ };
+ toolbar.append(close,print,sourceLabel,status);
+ dialog.append(toolbar,paper);
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ document.body.append(dialog);
+ populate();dialog.showModal();
+}
+
+render();async function parseHwpUpload(file,scriptMode=false){
  if(file.size>32*1024*1024)throw Error('32MB 이하 HWP 파일을 선택하세요.');
  const data=new Uint8Array(await file.arrayBuffer());
  const v=new DataView(data.buffer);
@@ -1052,10 +1195,21 @@ render();async function parseHwpUpload(file){
   for(let i=0;i+1<bytes.length;){
    const c=d.getUint16(i,true);
    if(c>=32){out+=String.fromCharCode(c);i+=2;}
-   else if([1,2,3,4,5,6,7,8,9,11,12,14,15,16,17,18,21,22,23].includes(c)){if(c===9)out+=' ';i+=16;}
+   else if([1,2,3,4,5,6,7,8,9,11,12,14,15,16,17,18,21,22,23].includes(c)){if(c===9)out+=scriptMode?'\t':' ';i+=16;}
    else i+=2;
   }
   return out.trim();
+ }
+ if(scriptMode){
+  const paragraphs=[];
+  for(const entry of entries.filter(e=>/^Section\d+$/.test(e.name)).sort((a,b)=>Number(a.name.slice(7))-Number(b.name.slice(7)))){
+   let style=0;
+   for(const [tag,b] of records(await unpack(entry))){
+    if(tag===66)style=b[10];
+    if(tag===67)paragraphs.push({style,text:decode(b)});
+   }
+  }
+  return paragraphs;
  }
  const fills=[false],redShapes=new Set();
  let shapeIndex=0;
