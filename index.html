@@ -15,6 +15,7 @@ main{max-width:1540px;padding:18px clamp(12px,2.8vw,36px)}main>nav{display:flex;
 <style>.meal-manual{margin-top:8px}.meal-manual label{display:flex;align-items:center;gap:5px}.meal-manual input{font-size:16px;width:5em;min-height:44px;padding:6px;border:1px solid #aab7ad;border-radius:8px}.meal-manual button{min-height:44px}</style>
 <style>.line.scene-history-line{grid-template-columns:auto minmax(0,1fr)}.scene-filmed{grid-column:1/-1;min-width:0;white-space:nowrap;overflow-x:auto}</style>
 <style>#wrap-controls .source-red{font-size:1.2rem;font-weight:750}</style><style>#episode-progress .progress-overall{grid-column:1/-1;padding:10px 12px;border:1px solid #aab7ad;border-radius:9px;background:#e8f2ea}</style>
+<style>#ops-pane .ops-range{width:8.3em;max-width:100%}.ops-item>.ops-range{grid-column:2}</style>
 <div id="dates" class="dates"></div><h2 id="heading"></h2><section id="episode-progress" aria-label="부별 촬영 진행률" hidden></section><div id="metrics" class="metrics" aria-live="polite"></div><p id="note" class="hint"></p><div id="message" role="status"></div><dl id="day-facts"></dl><div id="wrap-controls"></div><style>.tablet.single #shoot-left{display:none}#shoot-left{position:sticky;top:12px;min-width:0}#shoot-left .control{position:static}#meals{margin-top:10px;padding:12px}#meals h2{margin:0 0 8px;font-size:18px}.meal+.meal{margin-top:8px;border-top:1px solid #e1e7e2;padding-top:8px}.meal h3{font-size:14px;margin:0 0 5px}.meal-actions,.scene-move{display:flex;gap:5px;flex-wrap:wrap}.meal p{margin:5px 0}.scene-move button{min-width:36px;padding:4px 8px}.scene-fields{display:grid;grid-template-columns:80px minmax(120px,1fr) minmax(160px,2fr) 48px;gap:10px;margin:9px 0}.scene-fields dt{font-size:12px;font-weight:700;color:#365c4c}.scene-fields dd{margin:3px 0;overflow-wrap:anywhere}.scene-fields div:last-child{font-variant-numeric:tabular-nums}@media(max-width:760px){#shoot-left{position:static}.scene-fields{grid-template-columns:1fr 1fr}.scene-fields div:nth-child(3){grid-column:1/-1}}</style><style>#list article>details{margin:10px 0 0;border-top:1px solid #bbcbbf;padding-top:8px}#list article>details>summary{font-weight:740;padding:4px 0}.detail-sheet{background:#fff;border:1px solid #d5dfd6;border-radius:10px;margin:10px 0;padding:12px;color:#1d3228}.detail-sheet h3{font-size:15px;margin:0 0 10px}.detail-sheet h4{font-size:13px;margin:12px 0 6px;color:#355a48}.detail-facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.detail-facts>div{background:#f1f5f2;border-radius:7px;padding:8px;min-width:0}.detail-facts .detail-summary{grid-column:span 2}.detail-facts dt{font-size:12px;font-weight:750;color:#355a48}.detail-facts dd{margin:4px 0 0;line-height:1.45;overflow-wrap:anywhere}.detail-lines{margin:0;padding:0 0 0 25px}.detail-lines li{padding:6px 8px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #e7eee8}.detail-lines li:nth-child(odd){background:#f6f8f6}.detail-lines li::marker{color:#647a6d;font-size:12px}@media(max-width:600px){.detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><div id="tablet" class="tablet"><div id="shoot-left"><aside id="control" class="panel control" aria-label="선택한 씬 체크"></aside><section id="meals" class="panel" aria-label="식사 타임라인"></section></div><div><section id="list" class="panel" aria-label="씬 목록"></section></div></div><style>#day-facts[hidden],#wrap-controls[hidden]{display:none}</style><section id="special-scenes" class="panel" aria-labelledby="special-title"><h2 id="special-title">다음 회차 촬영 · 특이사항</h2><div id="special-list"></div></section><section id="operations" aria-label="촬영 운영"><details open><summary>콜타임 · 팀별 체크</summary><div id="ops-tabs" role="group" aria-label="촬영 운영 탭"></div><div id="ops-pane" class="panel"></div></details></section></div><section id="updates-panel" class="panel" hidden aria-labelledby="updates-heading"><h2 id="updates-heading">업데이트</h2><div class="version-line"><span>앱 현재 버전</span><strong id="app-version"></strong></div><div id="revision-slot"></div><div class="version-line" role="group" aria-label="적용 파일 종류"><button type="button" id="version-schedule" aria-pressed="true">스케줄표</button><button type="button" id="version-scenes" aria-pressed="false">씬정리표</button></div><div class="version-table"><table><thead><tr id="versions-head"></tr></thead><tbody id="schedule-versions"></tbody></table></div></section></main>
 <script id="ops-data" type="application/json">{}</script><script id="source" type="application/json">{"days":[{"date":"2026-12-07","label":"일정 미등록","rows":[],"placeholder":true}],"scenes":[]}</script>
 <script>const {days,scenes}=JSON.parse(document.getElementById('source').textContent);
@@ -697,6 +698,32 @@ function opsTime(label,value=''){
  input.oninput=()=>input.setCustomValidity('');
  return {input,normalize};
 }
+const opsClockPattern='(?:\\uC775\\uC77C\\s*)?(?:[01]?\\d|2[0-3]):[0-5]\\d';
+const opsRangePattern=new RegExp(opsClockPattern+'\\s*[~\\uFF5E\\u2013-]\\s*(?:'+opsClockPattern+')?');
+function opsRangeField(key,label,value){
+ const input=element('input');input.type='text';input.className='ops-time ops-range';
+ input.placeholder='08:00~10:00';input.value=opsLog[key]??value;
+ input.setAttribute('aria-label',label);
+ input.oninput=()=>input.setCustomValidity('');
+ const normalize=()=>{
+  const raw=input.value.trim();
+  const clock='((?:\\uC775\\uC77C\\s*)?(?:[01]?\\d|2[0-3]):?[0-5]\\d)';
+  const match=raw.match(new RegExp('^'+clock+'(?:\\s*[~\\uFF5E\\u2013-]\\s*'+clock+'?)?$'));
+  if(raw&&!match){
+   input.setCustomValidity('\uC2DC\uAC04\uC744 08:00, 08:00~ \uB610\uB294 08:00~10:00 \uD615\uC2DD\uC73C\uB85C \uC785\uB825\uD558\uC138\uC694.');
+   return false;
+  }
+  const format=value=>value?.replace(/(\d{1,2}):?(\d{2})$/,(_,hour,minute)=>hour.padStart(2,'0')+':'+minute)??'';
+  input.value=match?(format(match[1])+(/[~\uFF5E\u2013-]/.test(raw)?'~'+format(match[2]):'')):'';
+  return true;
+ };
+ input.onchange=()=>{
+  if(!normalize())input.reportValidity();
+  else if(key!==null)saveOps(key,input.value);
+ };
+ input.onkeydown=event=>{if(event.key==='Enter')input.blur();};
+ return {input,normalize};
+}
 function renderOps(day){
  const ops=$('operations');
  ops.hidden=view!=='shoot';
@@ -748,35 +775,42 @@ function renderOps(day){
    const tr=element('tr');
    const callKey=base+'/call/'+row.role.replace(/\s+/g,'');
    tr.append(element('td',row.role));
-   for(const [field,label] of [['in','IN'],['finish','FINISH']]){
-    const key=callKey+'/'+field;
+   for(const [field,label] of [['in','IN'],['finish','FINISH'],['out','\uC6D0\uBCF8 OUT']]){
     const cell=element('td');
-    const time=opsTime(row.role+' '+label,opsLog[key]??row[field]??'');
-    time.input.onchange=()=>{
-     if(time.normalize())saveOps(key,time.input.value);
-     else time.input.reportValidity();
-    };
-    time.input.onkeydown=event=>{if(event.key==='Enter')time.input.blur();};
-    cell.append(time.input);tr.append(cell);
+    cell.append(opsRangeField(callKey+'/'+field,row.role+' '+label,row[field]??'').input);
+    tr.append(cell);
    }
-   tr.append(element('td',row.out||'—'));
    const cell=element('td');
    cell.append(recordButton(base+'/call/'+row.role.replace(/\s+/g,''),'OUT'));
-   if(row.etc)cell.append(element('small',row.etc));
+   if(row.etc){
+    const range=row.etc.match(opsRangePattern);
+    const note=element('small',range?row.etc.replace(range[0],'').trim():row.etc);
+    if(range)note.append(opsRangeField(callKey+'/etc-range',row.role+' ETC',range[0].trim()).input);
+    cell.append(note);
+   }
    if(row.uncertain)cell.append(element('small','원문 열 위치 확인 필요'));
    tr.append(cell);body.append(tr);
   });
   table.append(head,body);pane.append(table);
  }else if(opsTab!=='calls'){
+  const occurrences=new Map();
   for(const row of rows){
    const item=element('div','','ops-item');
-   const label=element('span',row.text,row.red?'source-red':'');
+   const range=row.text.match(opsRangePattern);
+   const name=range?row.text.replace(range[0],'').trim():row.text;
+   const label=element('span',name||row.text,row.red?'source-red':'');
    const key=base+'/'+opsTab+'/'+row.text;
    const check=element('input');check.type='checkbox';
    check.checked=Boolean(opsLog[key+'/check']);
    check.setAttribute('aria-label',row.text+' 확인');
    check.onchange=()=>saveOps(key+'/check',check.checked);
    const control=element('label');control.append(check,label);item.append(control);
+   if(range){
+    const identity=name.replace(/\s+/g,'');
+    const occurrence=(occurrences.get(identity)??0)+1;occurrences.set(identity,occurrence);
+    const field=opsRangeField(base+'/'+opsTab+'/range/'+JSON.stringify([identity,occurrence]),row.text+' \uC2DC\uAC04',range[0].trim());
+    item.append(field.input);
+   }
    if(row.timed)item.append(recordButton(key+'/end','종료'));
    pane.append(item);
   }
@@ -799,7 +833,7 @@ function renderOps(day){
  form.append(name);
  const fields=[];
  if(opsTab==='calls')for(const label of ['IN','FINISH']){
-  const field=opsTime(label);
+  const field=opsRangeField(null,label,'');
   fields.push(field);form.append(field.input);
  }
  const add=element('button','항목 추가');add.type='submit';form.append(add);
@@ -878,7 +912,7 @@ function renderWrap(day,source,base){
  }
 }
 
-const appVersion='iPad 웹앱 2.3';
+const appVersion='iPad 웹앱 2.4';
 function initialScheduleSource(day){
  if(day.label==='야외 19회차')return '학교 19회 수정.pdf';
  if(/^야외 2[0-9]회차$/.test(day.label))return '예정표 12.06 V.3';
