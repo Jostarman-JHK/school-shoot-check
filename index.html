@@ -72,6 +72,15 @@ let times={};
 try{times=JSON.parse(localStorage.getItem(timeKey))||{};}catch{$('message').textContent='시간 기록을 불러올 수 없습니다.'}
 const selectedByDate=new Map();
 const clock=new Intl.DateTimeFormat('ko-KR',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function saveSceneTimes(key,record){
+ const next={...times};
+ if(record.length)next[key]=record;
+ else delete next[key];
+ try{localStorage.setItem(timeKey,JSON.stringify(next));}
+ catch{$('message').textContent='\uC2DC\uAC04 \uAE30\uB85D\uC744 \uC800\uC7A5\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.';return false;}
+ times=next;
+ return true;
+}
 function renderControl(rows){
  const panel=$('control');
  panel.hidden=view!=='shoot';
@@ -85,7 +94,7 @@ function renderControl(rows){
  panel.append(element('p',row.ep+'부 '+row.no+'씬 · '+row.place,'place'));
  const record=times[row.key]??[];
  const open=record.at(-1)?.end===null;
- const controls=element('div');
+ const controls=element('div','','meal-actions');
  for(const start of [true,false]){
   const button=element('button',start?'시작':'종료');
   button.disabled=start?open:!open;
@@ -94,13 +103,23 @@ function renderControl(rows){
    const running=previous.at(-1)?.end===null;
    if(start===running)return;
    const now=Date.now();
-   times[row.key]=start?[...previous,{start:now,end:null}]:[...previous.slice(0,-1),{...previous.at(-1),end:now}];
-   try{localStorage.setItem(timeKey,JSON.stringify(times));}catch{$('message').textContent='시간 기록을 저장할 수 없습니다.'}
+   const next=start?[...previous,{start:now,end:null}]:[...previous.slice(0,-1),{...previous.at(-1),end:now}];
+   if(!saveSceneTimes(row.key,next))return;
+   if(!start){
+    const following=rows[rows.indexOf(row)+1];
+    if(following)selectedByDate.set(day,following.key);
+   }
    renderList();
   };
   controls.append(button);
  }
- panel.append(element('h3','촬영 타임라인'),controls);
+ const reset=element('button','\uC2DC\uC791\u00B7\uC885\uB8CC \uCD08\uAE30\uD654');
+ reset.disabled=!record.length;
+ reset.onclick=()=>{
+  if(confirm('\uC774 \uC52C\uC758 \uC2DC\uC791\u00B7\uC885\uB8CC \uAE30\uB85D\uC744 \uCD08\uAE30\uD654\uD560\uAE4C\uC694?')&&saveSceneTimes(row.key,[]))renderList();
+ };
+ controls.append(reset);
+ panel.append(element('h3','\uCD2C\uC601 \uD0C0\uC784\uB77C\uC778'),controls);
  const statuses=element('div');
  for(const [status,label] of Object.entries(labels)){
   const button=element('button',label);
@@ -848,7 +867,7 @@ function renderWrap(day,source,base){
  }
 }
 
-const appVersion='iPad 웹앱 2.1';
+const appVersion='iPad 웹앱 2.2';
 function initialScheduleSource(day){
  if(day.label==='야외 19회차')return '학교 19회 수정.pdf';
  if(/^야외 2[0-9]회차$/.test(day.label))return '예정표 12.06 V.3';
