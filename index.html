@@ -1,0 +1,997 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="apple-mobile-web-app-title" content="촬영 체크"><meta name="theme-color" content="#14382d"><meta name="viewport" content="width=device-width,initial-scale=1"><title>학교 다녀왔습니다 | 촬영 체크</title>
+<style>
+:root{color-scheme:light;font:15px system-ui,sans-serif;color:#202b26;background:#f3f5ef}*{box-sizing:border-box}body{margin:0}header{background:#173c32;color:#fff;padding:24px max(18px,calc((100% - 1080px)/2))}header p{margin:0;color:#c9e4d8}h1{margin:5px 0;font-size:32px}main{max-width:1112px;margin:auto;padding:16px}nav,.tools,.dates,.metrics,.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav{margin-bottom:16px}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #aab7ad;border-radius:9px;padding:9px 12px}button,select{cursor:pointer}button[aria-pressed=true]{background:#173c32;color:white;border-color:#173c32}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #167eab;outline-offset:2px}.dates{margin:10px 0}.tools{justify-content:space-between}.filters input{width: min(240px,76vw)}h2{font-size:21px;margin:12px 0}.metrics{margin:12px 0}.pill{padding:5px 10px;border-radius:20px;background:#e5ebe3;font-size:13px}.panel{background:#fff;border:1px solid #ccd6ce;border-radius:14px;overflow:hidden}article{border-bottom:1px solid #bccabf;padding:11px 14px}article:last-child{border:0}.line{display:grid;grid-template-columns:100px 1fr 150px;gap:12px;align-items:center}.scene{font-weight:750;font-variant-numeric:tabular-nums}.place{font-weight:650}.hint,small{color:#384f43}.done{background:#ffe469}.missed{background:#ffb1ac}.omit .scene,.omit .place{text-decoration:line-through 2px #b01a1a}.omit{box-shadow:inset 4px 0 #b01a1a}details{margin:7px 0 0 112px}summary{cursor:pointer;color:#245347}details p{white-space:pre-line;margin:8px 0;line-height:1.55}.empty{padding:18px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:600px){.line{grid-template-columns:75px 1fr;gap:5px 9px}.line select{grid-column:2;justify-self:start}details{margin-left:84px}h1{font-size:26px}}
+</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>#episode-progress:not([hidden]){display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin:12px 0}.progress-card{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left}.progress-card small,.progress-card progress{grid-column:1/-1}.progress-card[aria-pressed=true] small{color:#d8ece1}.progress-card progress{width:100%;height:8px;accent-color:#318667}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>#wrap-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 16px;padding:10px 12px;background:#fff;border:1px solid #c8d4cb;border-radius:10px}.wrap-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#operations{margin:16px 0 0}#operations summary{display:block;padding:12px 0;font-weight:700;cursor:pointer}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>#episode-progress:not([hidden]){display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin:12px 0}.progress-card{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left}.progress-card small,.progress-card progress{grid-column:1/-1}.progress-card[aria-pressed=true] small{color:#d8ece1}.progress-card progress{width:100%;height:8px;accent-color:#318667}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>header{display:flex;justify-content:space-between;gap:16px;align-items:center}header #export-top{display:grid;justify-items:end;gap:5px;text-align:right}header #export-top p{font-size:13px}header #export-top button{color:#173c32;font-weight:700}#operations{margin:0 0 16px}#day-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}#day-facts div{border:1px solid #c8d4cb;background:#fff;border-radius:10px;padding:9px 12px}#day-facts dt{color:#416052;font-size:13px}#day-facts dd{margin:4px 0 0;font-weight:700}#ops-tabs,.ops-form,.stamp{display:flex;gap:7px;flex-wrap:wrap;align-items:center}#ops-pane{margin-top:8px;padding:12px;overflow:auto}.ops-item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #e3ebe4}.source-red{color:#aa2026}.ops-form{margin-top:12px}.ops-form input{min-width:0}.call-table{width:100%;border-collapse:collapse;text-align:left}.call-table th,.call-table td{padding:8px;border-bottom:1px solid #e3ebe4}.call-table td small{display:block}#ops-pane textarea{display:block;width:100%;min-height:84px;border:1px solid #aab7ad;border-radius:8px;font:inherit;padding:8px;margin-top:5px}.dates button:not([aria-pressed]){font-variant-numeric:tabular-nums}@media(max-width:600px){header{align-items:flex-start}header #export-top button{max-width:145px}.ops-item{grid-template-columns:auto 1fr}.ops-item .stamp{grid-column:2}.call-table{min-width:480px}}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>#episode-progress:not([hidden]){display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin:12px 0}.progress-card{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left}.progress-card small,.progress-card progress{grid-column:1/-1}.progress-card[aria-pressed=true] small{color:#d8ece1}.progress-card progress{width:100%;height:8px;accent-color:#318667}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>#wrap-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 16px;padding:10px 12px;background:#fff;border:1px solid #c8d4cb;border-radius:10px}.wrap-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#operations{margin:16px 0 0}#operations summary{display:block;padding:12px 0;font-weight:700;cursor:pointer}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>#episode-progress:not([hidden]){display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin:12px 0}.progress-card{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left}.progress-card small,.progress-card progress{grid-column:1/-1}.progress-card[aria-pressed=true] small{color:#d8ece1}.progress-card progress{width:100%;height:8px;accent-color:#318667}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>.tablet{display:grid;grid-template-columns:minmax(245px,30%) minmax(0,1fr);gap:16px;align-items:start}.tablet.single{grid-template-columns:1fr}.control{padding:16px;position:sticky;top:12px}.control button{min-height:44px;margin:3px}.control button:disabled{opacity:.45}.control [data-status=done]{background:#ffe469}.control [data-status=missed]{background:#ffb1ac}.control [data-status=omit],.omit .scene-button{text-decoration:line-through 2px #b01a1a}.control [aria-pressed=true]{background:#173c32;color:white}.control [data-status=done][aria-pressed=true],.control [data-status=missed][aria-pressed=true]{color:#202b26;outline:2px solid #173c32}.selected{outline:2px solid #23705b;outline-offset:-2px}.scene-button{min-height:44px;padding:5px 8px}.control ol{padding-left:20px;max-height:32vh;overflow:auto}.control li{margin:7px 0}main{max-width:1350px}@media(max-width:700px){.tablet{grid-template-columns:1fr}.control{position:static}}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>#episode-progress:not([hidden]){display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin:12px 0}.progress-card{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left}.progress-card small,.progress-card progress{grid-column:1/-1}.progress-card[aria-pressed=true] small{color:#d8ece1}.progress-card progress{width:100%;height:8px;accent-color:#318667}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>#wrap-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 16px;padding:10px 12px;background:#fff;border:1px solid #c8d4cb;border-radius:10px}.wrap-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#operations{margin:16px 0 0}#operations summary{display:block;padding:12px 0;font-weight:700;cursor:pointer}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>#episode-progress:not([hidden]){display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin:12px 0}.progress-card{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left}.progress-card small,.progress-card progress{grid-column:1/-1}.progress-card[aria-pressed=true] small{color:#d8ece1}.progress-card progress{width:100%;height:8px;accent-color:#318667}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>header{display:flex;justify-content:space-between;gap:16px;align-items:center}header #export-top{display:grid;justify-items:end;gap:5px;text-align:right}header #export-top p{font-size:13px}header #export-top button{color:#173c32;font-weight:700}#operations{margin:0 0 16px}#day-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}#day-facts div{border:1px solid #c8d4cb;background:#fff;border-radius:10px;padding:9px 12px}#day-facts dt{color:#416052;font-size:13px}#day-facts dd{margin:4px 0 0;font-weight:700}#ops-tabs,.ops-form,.stamp{display:flex;gap:7px;flex-wrap:wrap;align-items:center}#ops-pane{margin-top:8px;padding:12px;overflow:auto}.ops-item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #e3ebe4}.source-red{color:#aa2026}.ops-form{margin-top:12px}.ops-form input{min-width:0}.call-table{width:100%;border-collapse:collapse;text-align:left}.call-table th,.call-table td{padding:8px;border-bottom:1px solid #e3ebe4}.call-table td small{display:block}#ops-pane textarea{display:block;width:100%;min-height:84px;border:1px solid #aab7ad;border-radius:8px;font:inherit;padding:8px;margin-top:5px}.dates button:not([aria-pressed]){font-variant-numeric:tabular-nums}@media(max-width:600px){header{align-items:flex-start}header #export-top button{max-width:145px}.ops-item{grid-template-columns:auto 1fr}.ops-item .stamp{grid-column:2}.call-table{min-width:480px}}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>#episode-progress:not([hidden]){display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin:12px 0}.progress-card{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left}.progress-card small,.progress-card progress{grid-column:1/-1}.progress-card[aria-pressed=true] small{color:#d8ece1}.progress-card progress{width:100%;height:8px;accent-color:#318667}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>#wrap-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 16px;padding:10px 12px;background:#fff;border:1px solid #c8d4cb;border-radius:10px}.wrap-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#operations{margin:16px 0 0}#operations summary{display:block;padding:12px 0;font-weight:700;cursor:pointer}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style><style>#episode-progress:not([hidden]){display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin:12px 0}.progress-card{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left}.progress-card small,.progress-card progress{grid-column:1/-1}.progress-card[aria-pressed=true] small{color:#d8ece1}.progress-card progress{width:100%;height:8px;accent-color:#318667}</style><style>#special-scenes{margin-top:14px;padding:12px}#special-scenes h2{margin:0 0 8px}#special-list article p{margin:5px 0}</style>
+<header><div><h1>학교 다녀왔습니다 촬영 체크</h1><p id="header-subtitle"><span id="header-range"></span><span>업데이트 날짜 [26.12.07]</span></p></div><div id="export-top"></div></header><style>
+:root{background:#eef2f0;color:#182b24}body>header{padding:23px clamp(18px,4vw,52px);background:#14382d}header h1{margin:0 0 7px;font-size:clamp(22px,3vw,34px);letter-spacing:-.035em}header #header-subtitle{display:flex;gap:7px 16px;flex-wrap:wrap;font-size:13px}header #export-top p:empty{display:none}
+main{max-width:1540px;padding:18px clamp(12px,2.8vw,36px)}main>nav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:6px;background:#fff;border:1px solid #d6e1db;border-radius:12px;width:fit-content}main>nav button{border:0;white-space:nowrap}.tools{margin:8px 0}.filters{gap:8px;flex-wrap:wrap}#dates[hidden]{display:none}#dates:not([hidden]){display:block;padding:10px 12px;background:#fff;border:1px solid #d6e1db;border-radius:12px}.date-modes{display:flex;gap:4px;margin-bottom:8px}.date-modes button{padding:6px 11px}.shoot-date-list{display:flex;gap:6px;flex-wrap:wrap}.shoot-date{display:grid;gap:3px;text-align:left;min-width:92px;padding:7px 10px}.shoot-date span{font-size:12px}.shoot-date strong{font-size:13px}#heading{margin:16px 0 8px}
+.tablet:not(.single){grid-template-columns:minmax(200px,23%) minmax(0,1fr)}.schedule-row,.schedule-columns{display:grid;grid-template-columns:minmax(92px,1.15fr) minmax(45px,.52fr) minmax(80px,1fr) minmax(130px,2.3fr) minmax(32px,.35fr) minmax(87px,.85fr)}.schedule-columns{background:#dce9e2;color:#244c3b;font-size:12px}.schedule-columns strong,.schedule-row>div{padding:8px;border-right:1px solid #d5e1da;min-width:0}.schedule-columns strong:last-child,.schedule-row>div:last-child{border-right:0}#list.schedule-list>article{padding:0;border-bottom:1px solid #ccd9d1}.schedule-row>div{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.4}.schedule-identity,.schedule-state{display:grid;gap:6px;align-content:start}.schedule-identity .scene-button{justify-self:start}.schedule-p{font-variant-numeric:tabular-nums}.mobile-column-name{display:none}.schedule-state .schedule-value{font-weight:700}.schedule-state.done,.schedule-state.missed{background:transparent}#list.schedule-list article>details{margin:0;padding:4px 9px;border-top:1px solid #dfe8e1}.schedule-content .mobile-column-name{font-weight:760}
+@media(max-width:1050px){.schedule-row,.schedule-columns{grid-template-columns:minmax(72px,1fr) minmax(40px,.48fr) minmax(62px,.9fr) minmax(90px,1.7fr) minmax(26px,.35fr) minmax(70px,.8fr)}.schedule-columns strong,.schedule-row>div{padding:6px}}
+@media(max-width:760px){.tablet:not(.single){grid-template-columns:1fr}.schedule-columns{display:none}.schedule-row{grid-template-columns:repeat(3,minmax(0,1fr))}.schedule-row>div{border-bottom:1px solid #dce5df}.schedule-identity{grid-column:1/-1;display:flex;align-items:center}.schedule-content{grid-column:1/-1;grid-row:3}.schedule-state{grid-column:1/-1}.mobile-column-name{display:block;font-size:11px;color:#426253;margin-bottom:2px}.schedule-state .mobile-column-name{margin-bottom:0}}
+</style><style>.calendar-tools,.calendar-nav{display:flex;align-items:center;gap:8px}.calendar-tools{justify-content:space-between;margin-bottom:8px}.calendar-tools .date-modes{margin:0}.calendar-nav button{padding:2px 9px;min-height:32px;font-size:19px}.calendar-nav strong{min-width:96px;text-align:center}.calendar-weeks{display:grid;gap:5px}.calendar-week{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:10px;padding:5px 0;border-top:1px solid #e1e9e4}.calendar-week-title{display:grid;gap:3px}.calendar-week-title small{font-size:11px}.calendar-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;max-width:740px}.calendar-weekday{text-align:center;color:#416052;font-size:11px}.calendar-day,.calendar-blank{min-height:31px;border-radius:5px}.calendar-day{display:flex;align-items:flex-start;gap:3px;flex-wrap:wrap;padding:3px;border:1px solid #dbe5df}.calendar-number{font-size:11px;color:#466351;font-variant-numeric:tabular-nums}.mini-shoot{border-radius:4px;padding:2px 3px;font-size:10px;line-height:1.1;overflow-wrap:anywhere}.mini-shoot strong{font-size:inherit}@media(max-width:520px){.calendar-week{grid-template-columns:74px minmax(0,1fr)}.calendar-day{display:block}.calendar-number{display:block}.calendar-month{gap:2px}}</style><style>.calendar-day.calendar-past,.shoot-date.calendar-past{background:#edf0ee;color:#59695f}.shoot-date.calendar-past[aria-pressed=true]{background:#566b60;color:white}.calendar-day.calendar-today,.shoot-date.calendar-today{border:2px solid #137455;background:#e0f4e9;color:#154c37}.shoot-date.calendar-today[aria-pressed=true]{background:#176047;color:white}.calendar-today-label{font-size:10px;font-weight:750;color:#176047}.shoot-date[aria-pressed=true] .calendar-today-label{color:inherit}.calendar-today-button{padding:5px 8px;font-size:12px}.calendar-empty-today{padding:6px;border-radius:7px;border:1px solid #137455;background:#e0f4e9;color:#154c37;font-size:12px}.calendar-legend{display:flex;gap:12px;margin:0 0 6px;font-size:11px;color:#516357}.calendar-legend span:first-child{color:#176047;font-weight:750}.calendar-day.calendar-today .calendar-today-label{align-self:flex-start}</style><style>#today-toolbar:not([hidden]){display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;color:#365c4b;font-size:12px}#today-toolbar .calendar-today-button{background:#e8f4ed;border-color:#b9d6c7;padding:6px 9px}#today-toolbar small{color:#54675d}</style><main>
+<nav aria-label="보기"><button id="shoot" aria-pressed="true">촬영 스케줄표</button><button id="scene" aria-pressed="false">씬정리표</button><button id="review" aria-pressed="false">확인필요 및 오류 체크</button><button id="updates" aria-pressed="false">업데이트</button></nav><style>#work-panel[hidden],#updates-panel[hidden]{display:none}#updates-panel{padding:16px}#updates-panel h2{margin-top:0}.version-line{display:flex;gap:8px;align-items:center;margin-bottom:12px}.version-line strong{background:#e0ede6;border-radius:12px;padding:3px 10px}#revision-slot{padding:12px;border:1px solid #c8d4cb;border-radius:9px}.version-table{overflow-x:auto}.version-table table{width:100%;border-collapse:collapse;text-align:left}.version-table th,.version-table td{padding:8px;border-bottom:1px solid #e1e9e2}.version-table th{white-space:nowrap}</style><style>.scene-fields dd,.detail-facts dd{white-space:pre-wrap}</style><div id="work-panel">
+<div class="tools"><div class="filters"><label id="pickLabel" for="pick">촬영일</label><select id="pick"></select><div id="today-toolbar" hidden></div><label class="sr" for="query">씬 또는 장소 검색</label><input id="query" type="search" placeholder="씬 번호 · 장소 검색"></div></div>
+<div id="dates" class="dates"></div><h2 id="heading"></h2><section id="episode-progress" aria-label="부별 촬영 진행률" hidden></section><div id="metrics" class="metrics" aria-live="polite"></div><p id="note" class="hint"></p><div id="message" role="status"></div><dl id="day-facts"></dl><div id="wrap-controls"></div><style>.tablet.single #shoot-left{display:none}#shoot-left{position:sticky;top:12px;min-width:0}#shoot-left .control{position:static}#meals{margin-top:10px;padding:12px}#meals h2{margin:0 0 8px;font-size:18px}.meal+.meal{margin-top:8px;border-top:1px solid #e1e7e2;padding-top:8px}.meal h3{font-size:14px;margin:0 0 5px}.meal-actions,.scene-move{display:flex;gap:5px;flex-wrap:wrap}.meal p{margin:5px 0}.scene-move button{min-width:36px;padding:4px 8px}.scene-fields{display:grid;grid-template-columns:80px minmax(120px,1fr) minmax(160px,2fr) 48px;gap:10px;margin:9px 0}.scene-fields dt{font-size:12px;font-weight:700;color:#365c4c}.scene-fields dd{margin:3px 0;overflow-wrap:anywhere}.scene-fields div:last-child{font-variant-numeric:tabular-nums}@media(max-width:760px){#shoot-left{position:static}.scene-fields{grid-template-columns:1fr 1fr}.scene-fields div:nth-child(3){grid-column:1/-1}}</style><style>#list article>details{margin:10px 0 0;border-top:1px solid #bbcbbf;padding-top:8px}#list article>details>summary{font-weight:740;padding:4px 0}.detail-sheet{background:#fff;border:1px solid #d5dfd6;border-radius:10px;margin:10px 0;padding:12px;color:#1d3228}.detail-sheet h3{font-size:15px;margin:0 0 10px}.detail-sheet h4{font-size:13px;margin:12px 0 6px;color:#355a48}.detail-facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.detail-facts>div{background:#f1f5f2;border-radius:7px;padding:8px;min-width:0}.detail-facts .detail-summary{grid-column:span 2}.detail-facts dt{font-size:12px;font-weight:750;color:#355a48}.detail-facts dd{margin:4px 0 0;line-height:1.45;overflow-wrap:anywhere}.detail-lines{margin:0;padding:0 0 0 25px}.detail-lines li{padding:6px 8px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #e7eee8}.detail-lines li:nth-child(odd){background:#f6f8f6}.detail-lines li::marker{color:#647a6d;font-size:12px}@media(max-width:600px){.detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><div id="tablet" class="tablet"><div id="shoot-left"><aside id="control" class="panel control" aria-label="선택한 씬 체크"></aside><section id="meals" class="panel" aria-label="식사 타임라인"></section></div><div><section id="list" class="panel" aria-label="씬 목록"></section></div></div><style>#day-facts[hidden],#wrap-controls[hidden]{display:none}</style><section id="special-scenes" class="panel" aria-labelledby="special-title"><h2 id="special-title">다음 회차 촬영 · 특이사항</h2><div id="special-list"></div></section><section id="operations" aria-label="촬영 운영"><details open><summary>콜타임 · 팀별 체크</summary><div id="ops-tabs" role="group" aria-label="촬영 운영 탭"></div><div id="ops-pane" class="panel"></div></details></section></div><section id="updates-panel" class="panel" hidden aria-labelledby="updates-heading"><h2 id="updates-heading">업데이트</h2><div class="version-line"><span>앱 현재 버전</span><strong id="app-version"></strong></div><div id="revision-slot"></div><div class="version-line" role="group" aria-label="적용 파일 종류"><button type="button" id="version-schedule" aria-pressed="true">스케줄표</button><button type="button" id="version-scenes" aria-pressed="false">씬정리표</button></div><div class="version-table"><table><thead><tr id="versions-head"></tr></thead><tbody id="schedule-versions"></tbody></table></div></section></main>
+<script id="ops-data" type="application/json">{}</script><script id="source" type="application/json">{"days":[{"date":"2026-12-07","label":"일정 미등록","rows":[],"placeholder":true}],"scenes":[]}</script>
+<script>const {days,scenes}=JSON.parse(document.getElementById('source').textContent);
+const $=id=>document.getElementById(id);
+const labels={pending:'체크 전',done:'촬영완료',missed:'미촬영',omit:'씬삭제 (OMIT)'};
+const sceneIndex=new Map(scenes.map(row=>[row.id,row]));
+const revisionsKey='school-shoot-revisions-v1';
+
+const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const persisted=readStore(revisionsKey,null);
+if(persisted?.days?.length)days.splice(0,days.length,...persisted.days);
+if(persisted?.scenes?.length)scenes.splice(0,scenes.length,...persisted.scenes);
+let archive=persisted?.archive??[];
+const rowKey=(day,row,index)=>day.date+'/'+day.label+'/'+row.id+(day.rows.filter(x=>x.id===row.id).length>1?'/'+index:'');
+const dayRows=day=>day.rows.map((row,index)=>({...row,day,key:rowKey(day,row,index)}));
+const history=new Map();
+function rebuild(){
+ sceneIndex.clear();
+ for(const row of scenes)sceneIndex.set(row.id,row);
+ history.clear();
+ const active=days.flatMap(dayRows);
+ const keys=new Set(active.map(row=>row.key));
+ for(const row of [...active,...archive.filter(row=>!keys.has(row.key))]){
+  if(!history.has(row.id))history.set(row.id,[]);
+  history.get(row.id).push(row);
+ }
+ for(const entries of history.values())entries.sort((a,b)=>a.day.date.localeCompare(b.day.date));
+}
+rebuild();
+const storageKey='school-shoot-check:combined:v1';
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(storageKey))||{};}catch{$('message').textContent='이 브라우저에서 저장 데이터를 읽을 수 없습니다.'}
+const colorEvidence={};
+const statusOf=row=>saved[row.key]??(row.status==='pending'&&colorEvidence[row.key]?'done':row.status)??'pending';
+const sceneStatus=row=>{
+ const entries=history.get(row.id)||[];
+ return entries.map(statusOf).findLast(status=>status!=='pending')??saved['scene/'+row.id]??'pending';
+};
+let view='shoot',dayIndex=Math.max(0,days.findIndex(day=>day.label==='야외 20회차')),episode=1,period='week';
+const fmt=date=>new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'short',timeZone:'UTC'}).format(new Date(date));
+const write=(key,status)=>{
+ saved[key]=status;
+ try{localStorage.setItem(storageKey,JSON.stringify(saved));}catch{$('message').textContent='이 브라우저에서 체크를 저장할 수 없습니다.'}
+};
+function element(tag,text,cls){const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;}
+const timeKey='school-shoot-check:combined:times-v1';
+let times={};
+try{times=JSON.parse(localStorage.getItem(timeKey))||{};}catch{$('message').textContent='시간 기록을 불러올 수 없습니다.'}
+const selectedByDate=new Map();
+const clock=new Intl.DateTimeFormat('ko-KR',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function renderControl(rows){
+ const panel=$('control');
+ panel.hidden=view!=='shoot';
+ $('tablet').classList.toggle('single',panel.hidden);
+ if(panel.hidden)return;
+ panel.replaceChildren(element('h2','씬 체크'));
+ const day=days[dayIndex].date;
+ const row=rows.find(item=>item.key===selectedByDate.get(day))??rows[0];
+ if(!row){panel.append(element('p','등록된 씬이 없습니다.'));return;}
+ selectedByDate.set(day,row.key);
+ panel.append(element('p',row.ep+'부 '+row.no+'씬 · '+row.place,'place'));
+ const record=times[row.key]??[];
+ const open=record.at(-1)?.end===null;
+ const controls=element('div');
+ for(const start of [true,false]){
+  const button=element('button',start?'시작':'종료');
+  button.disabled=start?open:!open;
+  button.onclick=()=>{
+   const previous=times[row.key]??[];
+   const running=previous.at(-1)?.end===null;
+   if(start===running)return;
+   const now=Date.now();
+   times[row.key]=start?[...previous,{start:now,end:null}]:[...previous.slice(0,-1),{...previous.at(-1),end:now}];
+   try{localStorage.setItem(timeKey,JSON.stringify(times));}catch{$('message').textContent='시간 기록을 저장할 수 없습니다.'}
+   renderList();
+  };
+  controls.append(button);
+ }
+ panel.append(element('h3','촬영 타임라인'),controls);
+ const statuses=element('div');
+ for(const [status,label] of Object.entries(labels)){
+  const button=element('button',label);
+  button.dataset.status=status;
+  button.setAttribute('aria-pressed',String(statusOf(row)===status));
+  button.onclick=()=>{write(row.key,status);renderList();panel.querySelector('[data-status="'+status+'"]')?.focus();};
+  statuses.append(button);
+ }
+ if(!record.length)panel.append(element('small','시작을 누르면 기기 시각이 기록됩니다.'));
+ const timeline=element('ol');
+ for(const {start,end} of record){
+  timeline.append(element('li',clock.format(start)+' 시작 / '+(end===null?'촬영 중':clock.format(end)+' 종료')));
+ }
+ if(record.length)panel.append(timeline);
+ panel.append(element('h3','촬영 상태'),statuses);
+}
+
+function episodeProgress(){
+ const groups=new Map();
+ for(const scene of new Map(scenes.map(row=>[row.id,row])).values()){
+  const counts=groups.get(scene.ep)??{total:0,completed:0};
+  counts.total++;
+  if((history.get(scene.id)??[]).some(entry=>statusOf(entry)==='done'))counts.completed++;
+  groups.set(scene.ep,counts);
+ }
+ return [...groups].sort(([a],[b])=>a-b);
+}
+function renderEpisodeProgress(){
+ const panel=$('episode-progress');
+ panel.hidden=view!=='scene';
+ panel.replaceChildren();
+ if(panel.hidden)return;
+ for(const [ep,{total,completed}] of episodeProgress()){
+  const percent=Math.round(1000*completed/total)/10;
+  const button=element('button','','progress-card');
+  button.setAttribute('aria-pressed',String(ep===episode));
+  button.setAttribute('aria-label',ep+'부 '+percent+'%, '+total+'씬 중 '+completed+'씬 촬영완료');
+  button.append(element('strong',ep+'부'),element('strong',percent+'%'),element('small',completed+' / '+total+'씬'));
+  const bar=element('progress');
+  bar.max=total;bar.value=completed;
+  bar.setAttribute('aria-label',ep+'부 촬영 진행률');
+  button.append(bar);
+  button.onclick=()=>{episode=ep;$('query').value='';render();};
+  panel.append(button);
+ }
+}
+
+const originalDeferred=[];
+const isDeferred=row=>row.zone==='carry'||row.zone==='reserve';
+const specialNote=row=>row.specialNote||(row.details??[]).filter(text=>/^\s*(?:특이\s*사항|특이\s*씬)\s*[:：]?/.test(text)).join(' / ');
+function renderSpecialScenes(day){
+ const box=$('special-scenes');
+ box.hidden=view!=='shoot';
+ const list=$('special-list');
+ list.replaceChildren();
+ if(box.hidden)return;
+ const source=[...(view==='shoot'?dayRows(day):days.flatMap(dayRows)),...originalDeferred.filter(row=>view==='scene'||row.day.date===day.date)];
+ const query=$('query').value.trim().toLowerCase();
+ const rows=source.filter(row=>(view!=='scene'||row.ep===episode)&&(isDeferred(row)||specialNote(row))&&(!query||[row.id,row.no,row.ep+'부 '+row.no+'씬',row.place,specialNote(row)].some(text=>text.toLowerCase().includes(query))));
+ if(!rows.length){list.append(element('p','이 범위에 등록된 다음 회차 촬영·특이사항 씬이 없습니다.','hint'));return;}
+ for(const row of rows){
+  const item=element('article');
+  const label=row.zone==='carry'?'다음 회차 촬영':row.zone==='reserve'?'예비 촬영':'특이사항';
+  item.append(element('strong',row.ep+'부 '+row.no+'씬 · '+label));
+  item.append(element('p',fmt(row.day.date)+' · '+row.day.label+' · '+row.place));
+  if(specialNote(row))item.append(element('p',specialNote(row)));
+  if(row.zone==='carry'){
+   const next=days.find(other=>other.date>row.day.date&&other.rows.some(scene=>scene.id===row.id&&!isDeferred(scene)));
+   if(next){
+    const link=element('button','다음 일정 · '+fmt(next.date)+' '+next.label);
+    link.onclick=()=>{view='shoot';dayIndex=days.indexOf(next);$('query').value=row.id;render();};
+    item.append(link);
+   }else item.append(element('small','후속 촬영일 미확인'));
+  }
+  list.append(item);
+ }
+}
+
+function orderedShootRows(day){
+ const original=dayRows(day).filter(row=>!isDeferred(row));
+ const savedOrder=opsLog[day.date+'/'+day.label+'/scene-order'];
+ if(!savedOrder||savedOrder.source!==JSON.stringify(original.map(row=>row.key)))return original;
+ const byKey=new Map(original.map(row=>[row.key,row]));
+ return savedOrder.keys.map(key=>byKey.get(key)).filter(Boolean);
+}
+function moveShootRow(day,row,delta){
+ const rows=orderedShootRows(day), index=rows.findIndex(item=>item.key===row.key);
+ const next=index+delta;
+ if(index<0||next<0||next>=rows.length)return;
+ [rows[index],rows[next]]=[rows[next],rows[index]];
+ const source=JSON.stringify(dayRows(day).filter(item=>!isDeferred(item)).map(item=>item.key));
+ saveOps(day.date+'/'+day.label+'/scene-order',{source,keys:rows.map(item=>item.key)});
+ renderList();
+ $('list').querySelector('[data-move="'+next+'-'+delta+'"]')?.focus();
+}
+function renderMeals(day){
+ const panel=$('meals');
+ panel.replaceChildren(element('h2','식사 타임라인'));
+ for(const [key,label] of [['lunch','점심시간'],['dinner','저녁시간']]){
+  const storage=day.date+'/'+day.label+'/meal/'+key;
+  const ledger=opsLog[storage]??[];
+  const running=ledger.at(-1)?.end===null;
+  const section=element('section','','meal');
+  section.append(element('h3',label));
+  const actions=element('div','','meal-actions');
+  for(const [action,text] of [['start','시작'],['end','종료']]){
+   const button=element('button',text);
+   button.disabled=action==='start'?running:!running;
+   button.setAttribute('aria-label',label+' '+text);
+   button.onclick=()=>{
+    const time=new Date().toISOString();
+    const next=action==='start'?[...ledger,{start:time,end:null}]:[...ledger.slice(0,-1),{...ledger.at(-1),end:time}];
+    saveOps(storage,next);renderMeals(day);
+   };
+   actions.append(button);
+  }
+  section.append(actions);
+  for(const entry of ledger)section.append(element('p',clock.format(new Date(entry.start))+' 시작 / '+(entry.end?clock.format(new Date(entry.end))+' 종료':'진행 중'),'hint'));
+  panel.append(section);
+ }
+}
+function sceneFields(row){
+ const details=row.details??[];
+ const p=row.pages??details.findLast(text=>/^\d+\.\d+$/.test(text));
+ const named=(row.cast??[details[0],/^\//.test(details[1]??'')?details[1]:''].filter(Boolean).join(' '))||'미기재';
+ return [['낮밤',row.time||'미기재'],['등장인물',named],[(row.synopsis===undefined?'원문 상세':'내용'),row.synopsis!==undefined?(row.synopsis||'—'):(details.filter(text=>!/^\d+\.\d+$/.test(text)).join('\n')||'—')],['P',String(p??'—')]];
+}
+function renderSceneFields(row){
+ const box=element('dl','','scene-fields');
+ for(const [label,value] of sceneFields(row)){
+  const cell=element('div');
+  cell.append(element('dt',label),element('dd',value));box.append(cell);
+ }
+ return box;
+}
+
+function renderDetailSheet(row,title){
+ const sheet=element('section','','detail-sheet');
+ sheet.append(element('h3',title));
+ const facts=element('dl','','detail-facts');
+ const fields=[['장소',row.place],['구분',row.type],...sceneFields(row)];
+ for(const [label,value] of fields){
+  const cell=element('div',null,label==='내용'?'detail-summary':'');
+  cell.append(element('dt',label),element('dd',value||'—'));
+  facts.append(cell);
+ }
+ sheet.append(facts);
+ const sourceLines=(row.details??[]).map(text=>text.trim()).filter(Boolean);
+ if(sourceLines.length){
+  sheet.append(element('h4','원문 상세'));
+  const list=element('ol','','detail-lines');
+  for(const text of sourceLines)list.append(element('li',text));
+  sheet.append(list);
+ }
+ return sheet;
+}
+
+function renderScheduleTableHeader(list){
+ const header=element('div','','schedule-columns');
+ header.setAttribute('aria-hidden','true');
+ for(const title of ['씬 / 장소','낮밤','등장인물','내용','P','촬영 상태'])header.append(element('strong',title));
+ list.append(header);
+}
+function scheduleCell(label,value,cls){
+ const node=element('div',null,'schedule-cell '+(cls??''));
+ node.append(element('span',label,'mobile-column-name'),element('span',value,'schedule-value'));
+ return node;
+}
+function renderScheduleRow(day,row,name,status,datedRows){
+ const grid=element('div','','schedule-row');
+ const chosen=selectedByDate.get(day.date)===row.key;
+ const first=element('div',null,'schedule-identity');
+ const button=element('button',name,'scene-button');
+ button.setAttribute('aria-pressed',String(chosen));
+ button.onclick=()=>{selectedByDate.set(day.date,row.key);renderList();};
+ first.append(button,element('span',row.place,'place'));
+ const fields=sceneFields(row);
+ const state=scheduleCell('촬영 상태',labels[status],'schedule-state');
+ state.classList.add(status);
+ for(const {start,end} of times[row.key]??[])state.append(element('small',clock.format(start)+' 시작 / '+(end===null?'촬영 중':clock.format(end)+' 종료'),'hint'));
+ const move=element('div','','scene-move');
+ const position=datedRows.findIndex(item=>item.key===row.key);
+ for(const [delta,label] of [[-1,'위로'],[1,'아래로']]){
+  const shift=element('button',delta<0?'↑':'↓');
+  shift.disabled=position+delta<0||position+delta>=datedRows.length;
+  shift.dataset.move=position+'-'+delta;
+  shift.setAttribute('aria-label',name+' '+label);
+  shift.onclick=()=>moveShootRow(day,row,delta);
+  move.append(shift);
+ }
+ state.append(move);
+ grid.append(first,scheduleCell(...fields[0]),scheduleCell(...fields[1]),scheduleCell(...fields[2],'schedule-content'),scheduleCell(...fields[3],'schedule-p'),state);
+ return grid;
+}
+let calendarMonth='',calendarSelection='';
+function deviceToday(){
+ const now=new Date();
+ const pad=value=>String(value).padStart(2,'0');
+ return now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+}
+function markCalendarDate(node,date,today){
+ if(date===today){
+  node.classList.add('calendar-today');
+  node.setAttribute('aria-current','date');
+ }else if(date<today)node.classList.add('calendar-past');
+}
+
+function renderDateChooser(){
+ const panel=$('dates');
+ const todayToolbar=$('today-toolbar');
+ panel.replaceChildren();
+ todayToolbar.replaceChildren();
+ panel.hidden=view!=='shoot';
+ todayToolbar.hidden=panel.hidden;
+ if(panel.hidden)return;
+ const current=days[dayIndex];
+ if(current.date!==calendarSelection){
+  calendarSelection=current.date;
+  calendarMonth=current.date.slice(0,7);
+ }
+ const today=deviceToday();
+ const first=new Date(calendarMonth+'-01T00:00:00Z');
+ const year=first.getUTCFullYear(),month=first.getUTCMonth();
+ const offset=(first.getUTCDay()+6)%7;
+ const length=new Date(Date.UTC(year,month+1,0)).getUTCDate();
+ const controls=element('div','','calendar-tools');
+ const modes=element('div','','date-modes');
+ for(const [value,label] of [['week','주별'],['month','월별']]){
+  const btn=element('button',label);
+  btn.setAttribute('aria-pressed',String(period===value));
+  btn.onclick=()=>{period=value;renderDateChooser();};
+  modes.append(btn);
+ }
+ const nav=element('div','','calendar-nav');
+ for(const delta of [-1,1]){
+  const arrow=element('button',delta<0?'‹':'›');
+  arrow.setAttribute('aria-label',delta<0?'이전 달':'다음 달');
+  arrow.onclick=()=>{
+   calendarMonth=new Date(Date.UTC(year,month+delta,1)).toISOString().slice(0,7);
+   renderDateChooser();
+  };
+  nav.append(arrow);
+ }
+ nav.children[0].after(element('strong',year+'년 '+(month+1)+'월'));
+ controls.append(modes,nav);
+ const jump=element('button','오늘','calendar-today-button');
+ jump.onclick=()=>{
+  const index=days.findIndex(day=>!day.placeholder&&day.date===today);
+  if(index>=0){dayIndex=index;render();}
+  calendarMonth=today.slice(0,7);renderDateChooser();
+ };
+ jump.textContent='오늘 · '+fmt(today);
+ todayToolbar.append(jump);
+ if(!days.some(day=>!day.placeholder&&day.date===today))todayToolbar.append(element('small','오늘 촬영 일정 없음'));
+ panel.append(controls);
+ const matches=days.flatMap((day,index)=>!day.placeholder&&day.date.slice(0,7)===calendarMonth?[{day,index}]:[]);
+ function choose(entry,compact){
+  const btn=element('button',null,compact?'mini-shoot':'shoot-date');
+  btn.setAttribute('aria-pressed',String(entry.index===dayIndex));
+  btn.setAttribute('aria-label',fmt(entry.day.date)+' '+entry.day.label);
+  markCalendarDate(btn,entry.day.date,today);
+  if(!compact)btn.append(element('span',fmt(entry.day.date)));
+  if(!compact&&entry.day.date===today)btn.append(element('span','오늘','calendar-today-label'));
+  btn.append(element('strong',compact?entry.day.label.replace(/^야외\s+/,''):entry.day.label));
+  btn.onclick=()=>{dayIndex=entry.index;render();};
+  return btn;
+ }
+ if(period==='week'){
+  const names=['첫째 주','둘째 주','셋째 주','넷째 주','다섯째 주','여섯째 주'];
+  const weeks=element('div','','calendar-weeks');
+  for(let index=0;index<Math.ceil((offset+length)/7);index++){
+   const group=element('section','','calendar-week');
+   const start=Math.max(1,1+index*7-offset),end=Math.min(length,(index+1)*7-offset);
+   const head=element('div','','calendar-week-title');
+   head.append(element('strong',names[index]),element('small',start+'일~'+end+'일'));
+   const items=element('div','','shoot-date-list');
+   for(const entry of matches){
+    const number=Number(entry.day.date.slice(-2));
+    if(number>=start&&number<=end)items.append(choose(entry,false));
+   }
+   if(!items.children.length)items.append(element('small','등록된 촬영일 없음','hint'));
+   group.append(head,items);weeks.append(group);
+  }
+  panel.append(weeks);
+  return;
+ }
+ const grid=element('div','','calendar-month');
+ for(const name of ['월','화','수','목','금','토','일'])grid.append(element('strong',name,'calendar-weekday'));
+ for(let i=0;i<offset;i++)grid.append(element('div',null,'calendar-blank'));
+ for(let number=1;number<=length;number++){
+  const date=calendarMonth+'-'+String(number).padStart(2,'0');
+  const cell=element('div',null,'calendar-day');
+  cell.append(element('span',String(number),'calendar-number'));
+  markCalendarDate(cell,date,today);
+  if(date===today)cell.append(element('span','오늘','calendar-today-label'));
+  for(const entry of matches)if(entry.day.date===date)cell.append(choose(entry,true));
+  grid.append(cell);
+ }
+ panel.append(grid);
+}
+
+function renderAppHeader(){
+ const rounds=days.map(day=>day.label.match(/(\d+)회차/)?.[1]).filter(Boolean).map(Number);
+ const range=rounds.length?'현재 '+Math.min(...rounds)+'회차~'+Math.max(...rounds)+'회차 범위 설정':'촬영 일정 미등록';
+ $('header-range').textContent=range;
+}
+
+function renderList(){
+ const day=days[dayIndex];
+ const datedRows=orderedShootRows(day);
+ renderControl(datedRows); if(view==='shoot')renderMeals(day); renderOps(day); renderEpisodeProgress(); renderSpecialScenes(day);
+ const rows=view==='shoot'?datedRows:view==='scene'?scenes.filter(row=>row.ep===episode):days.flatMap(dayRows).filter(row=>issues(row).length);
+ const status=view==='scene'?sceneStatus:statusOf;
+ const selection=$('query').value.trim().toLowerCase();
+ const visible=rows.filter(row=>[row.id,row.no,row.ep+'부 '+row.no+'씬',row.place].some(text=>text.toLowerCase().includes(selection)));
+ $('heading').textContent=view==='shoot'?fmt(day.date)+' · '+day.label:view==='scene'?episode+'부 씬정리':'확인필요 및 오류 체크';
+ $('note').textContent=view==='shoot'?'촬영 순서대로 표시합니다. 원문에 명시된 미촬영·OMIT를 초기 반영했습니다.':view==='scene'?'날짜가 여러 개인 씬은 상세에서 이력을 확인하세요. 목록은 가장 최근에 체크된 촬영일의 상태를 표시합니다.':'씬 연결, 기촬영 색상 미확인, 중복 및 원본 인식 문제를 표시합니다.';
+ const totals={pending:0,done:0,missed:0,omit:0};
+ visible.forEach(row=>totals[status(row)]++);
+ $('metrics').replaceChildren(element('span',visible.length+'개 씬','pill'),...Object.entries(totals).map(([key,count])=>element('span',labels[key]+' '+count,'pill '+key)));
+ const list=$('list');list.replaceChildren();
+ list.classList.toggle('schedule-list',view==='shoot');
+ if(view==='shoot'&&visible.length)renderScheduleTableHeader(list);
+ if(!visible.length)list.append(element('p','표시할 씬이 없습니다.','empty'));
+ visible.forEach(row=>{
+  const article=element('article','',status(row));
+  const line=element('div','','line');
+  const name=row.ep+'부 '+row.no+'씬';
+  const entries=history.get(row.id)||[];
+  if(view==='shoot'){
+   article.classList.toggle('selected',selectedByDate.get(day.date)===row.key);
+   article.append(renderScheduleRow(day,row,name,status(row),datedRows));
+  }else{
+   const completed=entries.filter(entry=>statusOf(entry)==='done');
+   line.append(element('strong',name),element('span',row.place,'place'),element('span',view==='review'?issues(row).join(' / '):completed.map(entry=>fmt(entry.day.date)+' · '+entry.day.label).join(' / ')||'촬영일 미확인','hint'));
+   article.append(line);
+  }
+  const details=element('details');
+  const linked=sceneIndex.get(row.id);
+  details.append(element('summary',view==='scene'?'씬 상세 · 촬영 이력 '+entries.length+'건':row.day.label+' · '+(linked?'씬정리 연결':'연결 확인')));
+  details.append(renderDetailSheet(row,view==='scene'?'씬정리표':'촬영 스케줄표'));
+  if(view==='scene'){
+   for(const entry of entries){
+    const p=element('p',fmt(entry.day.date)+' · '+entry.day.label+' · '+entry.place+' · '+labels[statusOf(entry)]+' ');
+    const button=element('button','촬영일 열기');
+    button.onclick=()=>{view='shoot';dayIndex=days.indexOf(entry.day);$('query').value='';render();};
+    if(days.includes(entry.day))p.append(button);details.append(p);
+   }
+  }else if(linked){
+   details.append(renderDetailSheet(linked,'연결된 씬정리표'));
+   const button=element('button','씬정리표 열기');
+   button.onclick=()=>{view='scene';episode=row.ep;$('query').value=row.id;render();};
+   details.append(button);
+  }
+  article.append(details);list.append(article);
+ });
+}
+function render(){ renderAppHeader(); exportNote.textContent='';
+ for(const name of ['shoot','scene','review','updates'])$(name).setAttribute('aria-pressed',String(view===name));
+ const updating=view==='updates';
+ $('work-panel').hidden=updating;
+ $('updates-panel').hidden=!updating;
+ exportButton.hidden=updating;
+ if(updating){renderVersionList();return;}
+ const picker=$('pick');
+ picker.hidden=$('pickLabel').hidden=view==='review';
+ $('pickLabel').textContent=view==='scene'?'회차':'촬영일';
+ picker.replaceChildren(...(view==='scene'?[...new Set(scenes.map(row=>row.ep))].sort((a,b)=>a-b).map(ep=>new Option(ep+'부',ep)):days.map((day,i)=>new Option(fmt(day.date)+' · '+day.label,i))));
+ picker.value=view==='scene'?episode:dayIndex;
+ renderDateChooser();
+ renderList();
+}
+for(const name of ['shoot','scene','review','updates'])$(name).onclick=()=>{view=name;$('query').value='';render();};
+$('pick').onchange=()=>{if(view==='scene')episode=+$('pick').value;else dayIndex=+$('pick').value;render();};
+$('query').oninput=renderList;
+
+const exportButton=element('button','HWP 반영용 체크 내보내기');
+const exportNote=element('p','','hint');
+exportNote.setAttribute('role','status');
+$('export-top').append(exportButton,exportNote);
+exportButton.onclick=()=>{
+ const day=days[dayIndex];
+ const entries=dayRows(day);
+ const schedule=entries.map(row=>({date:day.date,episode:row.ep,scene:row.no,status:statusOf(row)})).filter(row=>row.status!=='pending');
+ const checked=new Set(entries.filter(row=>statusOf(row)!=='pending').map(row=>row.id));
+ const scope=view==='scene'?scenes.filter(row=>row.ep===episode):scenes.filter(row=>checked.has(row.id));
+ const sceneRows=scope.map(row=>({episode:row.ep,scene:row.no,status:sceneStatus(row),filmedDates:[...new Set((history.get(row.id)||[]).filter(entry=>statusOf(entry)==='done').map(entry=>entry.day.date.slice(5).replace('-','.')))]})).filter(row=>row.status!=='pending');
+ const scheduleRows=view==='shoot'?schedule:[];
+ if(!scheduleRows.length&&!sceneRows.length&&!Object.keys(opsLog).some(key=>key.startsWith(day.date+'/'+day.label+'/'))){exportNote.textContent='내보낼 체크가 없습니다. 촬영 상태를 먼저 선택하세요.';return;}
+ const operations=Object.fromEntries(Object.entries(opsLog).filter(([key])=>key.startsWith(day.date+'/'+day.label+'/')));
+ const payload={operations,format:'school-shoot-hwp-v1',schedule:scheduleRows,scenes:sceneRows};
+ const filename='shoot-check-'+(view==='scene'?'ep'+episode:day.date)+'.json';
+ if(window.ShootFiles){
+  window.ShootFiles.saveJson(filename,JSON.stringify(payload,null,2));
+  return;
+ }
+ const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+ const link=element('a');
+ link.href=url;
+ link.download='shoot-check-'+(view==='scene'?'ep'+episode:day.date)+'.json';
+ document.body.append(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ exportNote.textContent='내보낸 체크 · 스케줄표 '+scheduleRows.length+'건 · 씬정리표 '+sceneRows.length+'건';
+};
+
+function issues(row){
+ const out=[];
+ if(!sceneIndex.has(row.id))out.push('씬정리표에 일치하는 부·씬 없음');
+ if(row.historical&&row.zone==='normal'&&statusOf(row)==='pending')out.push('기촬영 완료 색상 확인 필요');
+ if(row.day.rows.filter(x=>x.id===row.id).length>1)out.push('회차 내 부·씬 중복');
+ if(row.review)out.push(row.review);
+ return out;
+}
+const importPanel=element('div');
+importPanel.append(element('strong','업데이트 파일 가져오기'));
+importPanel.append(element('p','스케줄표 또는 씬정리표 HWP·JSON을 선택하고 변경 범위를 확인하세요. 가져온 자료는 이 기기에 저장됩니다.'));
+const revisionFile=element('input');
+revisionFile.type='file';
+revisionFile.accept='';
+const revisionNote=element('p');
+const applyRevision=element('button','변경 적용');
+applyRevision.disabled=true;
+importPanel.append(revisionFile,revisionNote,applyRevision);
+$('revision-slot').append(importPanel);
+let reviewed=null;
+const validRow=row=>row&&Number.isInteger(row.ep)&&row.ep>=1&&row.ep<=20&&typeof row.no==='string'&&/^\d{1,3}[A-Za-z]?(?:-\d+[A-Za-z]?)*$/.test(row.no)&&typeof row.place==='string'&&Array.isArray(row.details)&&row.details.every(x=>typeof x==='string');
+function prepareRevision(payload){
+ const incomingDays=payload.days??[], incomingScenes=payload.scenes??[];
+ if(!Array.isArray(incomingDays)||!Array.isArray(incomingScenes)||(!incomingDays.length&&!incomingScenes.length))throw Error('days 또는 scenes 배열이 필요합니다.');
+ const seen=new Set(), sceneIds=new Set();
+ function normalize(row){
+  if(!validRow(row))throw Error('부·씬·장소·상세 형식을 확인하세요.');
+  return {...row,id:row.ep+'/'+row.no.toUpperCase().replace(/^0+(?=\d)/,''),status:payload.importHistorical&&Object.hasOwn(labels,row.status)?row.status:'pending'};
+ }
+ const updates=incomingDays.map(day=>{
+  if(!day||!/^\d{4}-\d{2}-\d{2}$/.test(day.date)||isNaN(Date.parse(day.date))||new Date(day.date).toISOString().slice(0,10)!==day.date||typeof day.label!=='string'||!day.label.trim()||!Array.isArray(day.rows)||!day.rows.length)throw Error('촬영일·회차·씬 목록을 확인하세요.');
+  const key=day.date+'/'+day.label;
+  if(seen.has(key))throw Error('같은 날짜·회차가 파일 안에 중복됩니다.');
+  seen.add(key);
+  const rows=day.rows.map(normalize);
+  const previous=days.find(x=>x.date===day.date&&x.label===day.label);
+  if(rows.some((row,i)=>rows.findIndex(x=>x.id===row.id)!==i)||previous?.rows.some((row,i)=>previous.rows.findIndex(x=>x.id===row.id)!==i))throw Error(day.label+'의 부·씬 중복을 확인하세요.');
+  const edited=rows.map(row=>{
+   const old=previous?.rows.find(x=>x.id===row.id);
+   return old?{...row,status:payload.importHistorical&&row.status!=='pending'?row.status:old.status,zone:row.zone??old.zone,historical:old.historical}:row;
+  });
+  return {day:{...day,rows:edited},previous,added:edited.filter(row=>!previous?.rows.some(x=>x.id===row.id)).length,removed:previous?dayRows(previous).filter(row=>!edited.some(x=>x.id===row.id)):[]};
+ });
+ const sceneUpdates=incomingScenes.map(normalize);
+ for(const scene of sceneUpdates){
+  if(sceneIds.has(scene.id))throw Error('씬정리표 부·씬 중복 '+scene.id);
+  sceneIds.add(scene.id);
+ }
+ return {updates,sceneUpdates};
+}
+revisionFile.onchange=async()=>{
+ reviewed=null;applyRevision.disabled=true;
+ if(!revisionFile.files[0])return;
+ try{
+    const file=revisionFile.files[0];
+  const hwp=/\.hwp$/i.test(file.name);
+  if(!hwp&&!/\.json$/i.test(file.name))throw Error('HWP 또는 JSON 파일을 선택하세요.');
+  const payload=hwp?await parseHwpUpload(file):JSON.parse(await file.text());
+  if(hwp)payload.importHistorical=true;
+  reviewed=prepareRevision(payload); reviewed.file=file.name;
+  revisionNote.textContent=reviewed.updates.map(({day,previous,added,removed})=>day.date+' '+day.label+' '+(previous?'교체':'추가')+' · 새 씬 '+added+' · 일정 제외 '+removed.length).concat('씬정리 '+reviewed.sceneUpdates.length+'건 갱신').join(' / ');
+  applyRevision.disabled=false;
+ }catch(error){revisionNote.textContent=error.message;}
+};
+applyRevision.onclick=()=>{
+ if(!reviewed)return;
+ const nextDays=[...days], nextScenes=[...scenes], nextArchive=[...archive];
+ if(reviewed.updates.length&&nextDays[0]?.placeholder)nextDays.shift();
+ const appliedAt=new Date().toISOString();
+ for(const {day,previous,removed} of reviewed.updates){
+  day.importVersion={file:reviewed.file,appliedAt,revision:(previous?.importVersion?.revision??(previous?1:0))+1};
+  if(previous)nextDays[nextDays.indexOf(previous)]=day;
+  else nextDays.push(day);
+  for(const row of removed)nextArchive.push({...row,day:{date:row.day.date,label:row.day.label},review:'수정본에서 제외된 이력'});
+ }
+ for(const row of reviewed.sceneUpdates){
+  const index=nextScenes.findIndex(x=>x.id===row.id);
+  const previous=index<0?null:nextScenes[index];
+  row.importVersion={file:reviewed.file,appliedAt,revision:(previous?.importVersion?.revision??(previous?1:0))+1};
+  if(index<0)nextScenes.push(row);
+  else nextScenes[index]=row;
+ }
+ nextDays.sort((a,b)=>a.date.localeCompare(b.date));
+ try{
+  localStorage.setItem(revisionsKey,JSON.stringify({archive:nextArchive,scenes:nextScenes,days:nextDays}));
+ }catch{revisionNote.textContent='기기에 업데이트를 저장하지 못했습니다.';return;}
+ const selected=reviewed.updates.at(-1)?.day??days[dayIndex];
+ days.splice(0,days.length,...nextDays);
+ scenes.splice(0,scenes.length,...nextScenes);
+ archive=nextArchive;rebuild();
+ dayIndex=Math.max(0,days.indexOf(selected));
+ reviewed=null;applyRevision.disabled=true;revisionFile.value='';
+ revisionNote.textContent='업데이트를 적용했습니다.';
+ render();
+};
+
+const opsSource=JSON.parse($('ops-data').textContent);
+const opsKey='school-shoot-production-log-v1';
+let opsLog=readStore(opsKey,{});
+let opsTab='calls';
+const opsTabs={calls:'Call Time',cast:'출연자 / 액션팀',art:'미술 / 장식',fx:'특수효과 / VFX',gear:'장비 / 차량'};
+const stamp=iso=>new Intl.DateTimeFormat('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(iso));
+function saveOps(key,value){
+ const next={...opsLog,[key]:value};
+ try{localStorage.setItem(opsKey,JSON.stringify(next));opsLog=next;}
+ catch{$('message').textContent='촬영 운영 기록을 저장하지 못했습니다.';}
+}
+function opsRows(source,tab,extra){
+ return [...(tab==='calls'?source.calls??[]:source.dept?.[tab]??[]),...extra];
+}
+function renderOps(day){
+ const ops=$('operations');
+ ops.hidden=view!=='shoot';
+ $('day-facts').hidden=ops.hidden; $('wrap-controls').hidden=ops.hidden;
+ if(ops.hidden)return;
+ const source={...(opsSource[day.date]??{}),...(day.operations??{})};
+ const base=day.date+'/'+day.label;
+ const arrival=minutesOf(source.arrival);
+ renderWrap(day,source,base);
+ $('day-facts').replaceChildren();
+ for(const [label,value] of [[source.departureLabel??'별관 출발',source.departure],['현장 집결',source.arrival],['최대 촬영가능 시각',arrival===null?'':labelOfMinutes(arrival+900)],['날씨',[source.weather,source.temperatures].filter(Boolean).join(' · ')],['최대 근로시간','집결부터 15시간']]){
+  const cell=element('div');
+  cell.append(element('dt',label),element('dd',value||'미기재'));
+  $('day-facts').append(cell);
+ }
+ $('ops-tabs').replaceChildren();
+ for(const [key,label] of Object.entries(opsTabs)){
+  const button=element('button',label);
+  button.setAttribute('aria-pressed',String(opsTab===key));
+  button.onclick=()=>{opsTab=key;renderOps(day);};
+  $('ops-tabs').append(button);
+ }
+ const pane=$('ops-pane');
+ pane.replaceChildren();
+ const extraKey=base+'/entries/'+opsTab;
+ const extra=opsLog[extraKey]??[];
+ const rows=opsRows(source,opsTab,extra);
+ const recordButton=(key,label)=>{
+  const wrapper=element('div','','stamp');
+  const savedAt=opsLog[key];
+  if(savedAt)wrapper.append(element('span',stamp(savedAt)));
+  const button=element('button',savedAt?label+' 다시 찍기':label+' 기록');
+  button.onclick=()=>{saveOps(key,new Date().toISOString());renderOps(day);};
+  wrapper.append(button);
+  if(savedAt){
+   const undo=element('button','기록 취소');
+   undo.onclick=()=>{saveOps(key,null);renderOps(day);};
+   wrapper.append(undo);
+  }
+  return wrapper;
+ };
+ if(!rows.length)pane.append(element('p','원문에 이 탭의 항목이 확인되지 않았습니다.','hint'));
+ if(opsTab==='calls'&&rows.length){
+  const table=element('table','','call-table');
+  const head=element('thead'), body=element('tbody'), titles=element('tr');
+  for(const label of ['배역 / 이름','IN','FINISH','원문 OUT','실제 OUT'])titles.append(element('th',label));
+  head.append(titles);
+  rows.forEach(row=>{
+   const tr=element('tr');
+   for(const text of [row.role,row.in||'—',row.finish||'—',row.out||'—'])tr.append(element('td',text));
+   const cell=element('td');
+   cell.append(recordButton(base+'/call/'+row.role.replace(/\s+/g,''),'OUT'));
+   if(row.uncertain)cell.append(element('small','원문 열 위치 확인 필요'));
+   tr.append(cell);body.append(tr);
+  });
+  table.append(head,body);pane.append(table);
+ }else if(opsTab!=='calls'){
+  for(const row of rows){
+   const item=element('div','','ops-item');
+   const label=element('span',row.text,row.red?'source-red':'');
+   const key=base+'/'+opsTab+'/'+row.text;
+   const check=element('input');check.type='checkbox';
+   check.checked=Boolean(opsLog[key+'/check']);
+   check.setAttribute('aria-label',row.text+' 확인');
+   check.onchange=()=>saveOps(key+'/check',check.checked);
+   item.append(check,label);
+   if(row.timed)item.append(recordButton(key+'/end','종료'));
+   pane.append(item);
+  }
+ }
+ if(opsTab==='gear'){
+  const evidence=rows.filter(row=>row.equipment).map(row=>row.text.replace(/^┗\s*/,''));
+  if(evidence.length)pane.append(element('p','원문 빨간색 장비 · '+evidence.join(' / '),'source-red'));
+  const label=element('label','실제 사용 장비');
+  const field=element('textarea');
+  field.placeholder='그날 사용한 장비를 입력하세요';
+  const notesKey=base+'/actual-gear';
+  field.value=opsLog[notesKey]??'';
+  field.oninput=()=>saveOps(notesKey,field.value);
+  label.append(field);pane.append(label);
+ }
+ const form=element('form','','ops-form');
+ const name=element('input');
+ name.required=true;name.placeholder=opsTab==='calls'?'배역 / 이름':'항목 (시간이 있으면 함께 입력)';
+ name.setAttribute('aria-label',name.placeholder);
+ form.append(name);
+ const fields=[];
+ if(opsTab==='calls')for(const label of ['IN','FINISH']){
+  const input=element('input');input.type='time';input.setAttribute('aria-label',label);
+  fields.push(input);form.append(input);
+ }
+ const add=element('button','항목 추가');add.type='submit';form.append(add);
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const text=name.value.trim();if(!text)return;
+  const item=opsTab==='calls'?{role:text,in:fields[0].value,finish:fields[1].value}: {text,timed:/\d{1,2}:\d{2}/.test(text)};
+  const keyOf=row=>opsTab==='calls'?row.role.replace(/\s+/g,''):row.text;
+  if(rows.some(row=>keyOf(row)===keyOf(item))){$('message').textContent='이미 같은 항목이 있습니다.';return;}
+  saveOps(extraKey,[...extra,item]);renderOps(day);
+ };
+ pane.append(form);
+}
+
+const verifiedWrap={};
+function minutesOf(value){
+ const match=String(value??'').match(/^(익일\s*)?(\d{1,2}):(\d{2})$/);
+ if(!match||+match[2]>23||+match[3]>59)return null;
+ return (match[1]?1440:0)+60*+match[2]+ +match[3];
+}
+function labelOfMinutes(total){
+ const hour=String(Math.floor(total/60)%24).padStart(2,'0');
+ const minute=String(total%60).padStart(2,'0');
+ return (total>=1440?'익일 ':'')+hour+':'+minute;
+}
+function renderWrap(day,source,base){
+ const box=$('wrap-controls');
+ box.replaceChildren();
+ const key=base+'/shoot-wrap';
+ const actual=opsLog[key]??(day.operations?null:verifiedWrap[day.date]);
+ const title=element('strong','실제 촬영 종료');
+ const display=element('span',actual||'미입력',actual?'source-red':'hint');
+ const form=element('form','','wrap-form');
+ const time=element('input');
+ time.type='time';time.required=true;time.value=actual?.match(/\d{1,2}:\d{2}/)?.[0]??'';
+ time.setAttribute('aria-label','실제 촬영 종료 시각');
+ const next=element('input');next.type='checkbox';next.checked=actual?.startsWith('익일')??false;
+ const nextLabel=element('label','익일 ');nextLabel.append(next);
+ const save=element('button','실제 종료 저장');save.type='submit';
+ const recordNow=element('button','지금 종료 기록');recordNow.type='button';
+ form.append(time,nextLabel,save,recordNow);
+ const commit=value=>{
+  const end=minutesOf(value),arrival=minutesOf(source.arrival);
+  if(end===null||(arrival!==null&&end<arrival)){
+   $('message').textContent='실제 종료가 집결보다 이릅니다. 자정 이후라면 익일을 선택하세요.';
+   return;
+  }
+  $('message').textContent='';
+  saveOps(key,value);renderOps(day);
+ };
+ form.onsubmit=event=>{
+  event.preventDefault();
+  commit((next.checked?'익일 ':'')+time.value);
+ };
+ recordNow.onclick=()=>{
+  const now=new Date();
+  const pad=value=>String(value).padStart(2,'0');
+  const date=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+  const following=new Date(day.date+'T00:00:00Z');
+  following.setUTCDate(following.getUTCDate()+1);
+  const isNext=date===following.toISOString().slice(0,10);
+  if(date!==day.date&&!isNext){
+   $('message').textContent='기기 날짜가 선택한 촬영일이나 익일과 달라요. 실제 종료 시각을 직접 입력하세요.';
+   return;
+  }
+  commit((isNext?'익일 ':'')+pad(now.getHours())+':'+pad(now.getMinutes()));
+ };
+
+ box.append(title,display,form);
+ const start=minutesOf(source.arrival), end=minutesOf(actual);
+ if(start!==null&&end!==null&&end>=start){
+  const elapsed=end-start;
+  box.append(element('small','집결부터 실제 종료까지 '+Math.floor(elapsed/60)+'시간 '+elapsed%60+'분'));
+ }
+}
+
+const appVersion='iPad 웹앱 1.6';
+function initialScheduleSource(day){
+ if(day.label==='야외 19회차')return '학교 19회 수정.pdf';
+ if(/^야외 2[0-9]회차$/.test(day.label))return '예정표 12.06 V.3';
+ return '기촬영 1~16회차 기준본';
+}
+let versionsView='schedule';
+function versionTableRow(values){
+ const row=element('tr');
+ for(const value of values)row.append(element('td',value));
+ return row;
+}
+function renderVersionList(){
+ $('app-version').textContent=appVersion;
+ $('version-schedule').setAttribute('aria-pressed',String(versionsView==='schedule'));
+ $('version-scenes').setAttribute('aria-pressed',String(versionsView==='scenes'));
+ const panel=$('schedule-versions'), head=$('versions-head');
+ panel.replaceChildren();head.replaceChildren();
+ const columns=versionsView==='schedule'?['촬영일','회차','반영 버전','적용 파일','적용 시각']:['부','씬 수','반영 버전','적용 파일','적용 시각'];
+ for(const name of columns)head.append(element('th',name));
+ if(versionsView==='schedule'){
+  for(const day of days){
+   const version=day.importVersion;
+   panel.append(versionTableRow([day.date,day.label,version?'앱 반영 '+version.revision+'차':'기준본',version?.file||initialScheduleSource(day),version?stamp(version.appliedAt):'—']));
+  }
+  return;
+ }
+ const groups=new Map();
+ for(const scene of scenes){
+  const version=scene.importVersion;
+  const name=version?.file||'기존 씬정리 데이터';
+  const key=JSON.stringify([scene.ep,name,version?.revision,version?.appliedAt]);
+  const group=groups.get(key)??{ep:scene.ep,name,version,count:0};
+  group.count++;groups.set(key,group);
+ }
+ for(const {ep,name,count,version} of [...groups.values()].sort((a,b)=>a.ep-b.ep)){
+  panel.append(versionTableRow([ep+'부',String(count),version?'앱 반영 '+version.revision+'차':'기준본',name,version?stamp(version.appliedAt):'—']));
+ }
+}
+$('version-schedule').onclick=()=>{versionsView='schedule';renderVersionList();};
+$('version-scenes').onclick=()=>{versionsView='scenes';renderVersionList();};
+
+render();async function parseHwpUpload(file){
+ if(file.size>32*1024*1024)throw Error('32MB 이하 HWP 파일을 선택하세요.');
+ const data=new Uint8Array(await file.arrayBuffer());
+ const v=new DataView(data.buffer);
+ const u=(o)=>v.getUint32(o,true),w=(o)=>v.getUint16(o,true);
+ if(data.length<512||u(0)!==0xe011cfd0||u(4)!==0xe11ab1a1)throw Error('HWP 5.x 문서가 아닙니다.');
+ const bits=w(30),miniBits=w(32);
+ if(![9,12].includes(bits)||miniBits!==6)throw Error('지원하지 않는 HWP 저장 구조입니다.');
+ const sectorSize=1<<bits,miniSize=1<<miniBits;
+ const end=0xfffffffa;
+ const sector=(n)=>{const p=(n+1)*sectorSize;if(p+sectorSize>data.length)throw Error('잘린 HWP 저장 영역입니다.');return data.subarray(p,p+sectorSize);};
+ const words=bytes=>{const d=new DataView(bytes.buffer,bytes.byteOffset,bytes.length);return Array.from({length:bytes.length/4},(_,i)=>d.getUint32(i*4,true));};
+ const fatIds=Array.from({length:109},(_,i)=>u(76+i*4));
+ let di=u(68);
+ for(let i=0;i<Math.min(u(72),data.length/sectorSize)&&di<end;i++){
+  const block=words(sector(di));di=block.pop();fatIds.push(...block);
+ }
+ const fat=fatIds.filter(n=>n<end).flatMap(n=>words(sector(n)));
+ function chain(first,table,read){
+  const chunks=[],seen=new Set();let size=0,n=first;
+  while(n<end){
+   if(n>=table.length||seen.has(n))throw Error('HWP 저장 영역 연결을 읽을 수 없습니다.');
+   seen.add(n);const part=read(n);chunks.push(part);size+=part.length;n=table[n];
+  }
+  const bytes=new Uint8Array(size);let p=0;for(const chunk of chunks){bytes.set(chunk,p);p+=chunk.length;}return bytes;
+ }
+ const directory=chain(u(48),fat,sector),dv=new DataView(directory.buffer);
+ const utf=new TextDecoder('utf-16le');
+ const entries=[];
+ for(let p=0;p+128<=directory.length;p+=128){
+  const size=dv.getUint16(p+64,true);
+  if(size<2||size>64)continue;
+  entries.push({name:utf.decode(directory.subarray(p,p+size-2)),type:directory[p+66],start:dv.getUint32(p+116,true),size:dv.getUint32(p+120,true)});
+ }
+ const root=entries.find(x=>x.type===5);
+ if(!root)throw Error('HWP 문서 디렉터리를 읽을 수 없습니다.');
+ const mini=chain(root.start,fat,sector).subarray(0,root.size), miniFat=words(chain(u(60),fat,sector));
+ const stream=entry=>(entry.size<u(56)?chain(entry.start,miniFat,n=>mini.subarray(n*miniSize,(n+1)*miniSize)):chain(entry.start,fat,sector)).subarray(0,entry.size);
+ const header=entries.find(x=>x.name==='FileHeader'),doc=entries.find(x=>x.name==='DocInfo');
+ if(!header||!doc)throw Error('HWP 원문을 찾을 수 없습니다.');
+ const h=stream(header);
+ if(h.length<40||h[36]&6)throw Error('암호 또는 배포용 HWP는 읽을 수 없습니다.');
+ const compressed=Boolean(h[36]&1);
+ async function unpack(entry){
+  const raw=stream(entry);
+  if(!compressed)return raw;
+  if(globalThis.ShootFiles?.inflateHwp){
+   let binary='';
+   for(let i=0;i<raw.length;i+=16384)binary+=String.fromCharCode(...raw.subarray(i,i+16384));
+   const inflated=globalThis.ShootFiles.inflateHwp(btoa(binary));
+   if(!inflated)throw Error('HWP 압축을 풀 수 없습니다.');
+   return Uint8Array.from(atob(inflated),c=>c.charCodeAt(0));
+  }
+  async function decodeRaw(bytes){
+   const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+   const chunks=[];let size=0;
+   try{
+    for(;;){
+     const {value,done}=await reader.read();
+     if(done)break;
+     size+=value.length;
+     if(size>64000000)throw Error('HWP 압축 해제 용량이 너무 큽니다.');
+     chunks.push(value);
+    }
+   }finally{await reader.cancel().catch(()=>{});}
+   const output=new Uint8Array(size);let pos=0;
+   for(const chunk of chunks){output.set(chunk,pos);pos+=chunk.length;}
+   return output;
+  }
+  if(raw.length>8){
+   try{
+    const expected=new DataView(raw.buffer,raw.byteOffset,raw.byteLength).getUint32(raw.length-4,true);
+    if(expected>0&&expected<=64000000){
+     const result=await decodeRaw(raw.subarray(0,-8));
+     if(result.length===expected)return result;
+    }
+   }catch{}
+  }
+  try{return await decodeRaw(raw);}
+  catch{throw Error('이 브라우저에서 HWP 압축을 해제하지 못했습니다. 다른 형식으로 변환하거나 iPadOS를 업데이트한 뒤 다시 시도하세요.');}
+
+ }
+ function* records(bytes){
+  const dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.length);
+  for(let p=0;p+4<=bytes.length;){
+   const head=dv.getUint32(p,true);p+=4;
+   let n=head>>>20;
+   if(n===4095){if(p+4>bytes.length)throw Error('HWP 레코드 오류');n=dv.getUint32(p,true);p+=4;}
+   if(p+n>bytes.length)throw Error('HWP 레코드 길이 오류');
+   yield [head&1023,bytes.subarray(p,p+n)];p+=n;
+  }
+ }
+ function decode(bytes){
+  const d=new DataView(bytes.buffer,bytes.byteOffset,bytes.length);
+  let out='';
+  for(let i=0;i+1<bytes.length;){
+   const c=d.getUint16(i,true);
+   if(c>=32){out+=String.fromCharCode(c);i+=2;}
+   else if([1,2,3,4,5,6,7,8,9,11,12,14,15,16,17,18,21,22,23].includes(c)){if(c===9)out+=' ';i+=16;}
+   else i+=2;
+  }
+  return out.trim();
+ }
+ const fills=[false];
+ for(const [tag,b] of records(await unpack(doc)))if(tag===20){
+  const dv=new DataView(b.buffer,b.byteOffset,b.length);
+  fills.push(b.length>=40&&Boolean(dv.getUint32(32,true)&1)&&b[36]>=235&&b[37]>=220&&b[38]<=55);
+ }
+ const schedule=[],sceneRows=[];let day=null,round=null,zone='normal',table=null,cell=null,stopped=false;
+ const time=/^(?:익일\s*)?\d{1,2}:\d{2}$/;
+ function finishTable(){
+  if(!table)return;
+  const rs=[...table.keys()].sort((a,b)=>a-b).map(key=>table.get(key));
+  for(const cells of rs){
+   const all=[...cells.values()].flatMap(item=>item.text);
+   if(all.some(text=>/☆☆\s*남은 분량\s*☆☆/.test(text))){stopped=true;break;}
+   for(const text of all){
+    if(/미촬영\s*$/.test(text)&&text.length<30)zone='missed';
+    else if(/^(?:다음(?:회차|차|에)?\s*촬영|이월)$/.test(text))zone='carry';
+    else if(/^예비\s*촬영/.test(text))zone='reserve';
+    else if(/^OMIT(?:\s|$)/i.test(text)&&text.length<45&&cells.size<5)zone='omit';
+   }
+   const get=i=>cells.get(i)?.text.join('\n')??'';
+   if(day&&cells.size>=2){
+    for(const [i,c] of cells){
+     const label=c.text.join('').replace(/\s/g,'');
+     const next=get(i+1);
+     if(label==='현장집결'&&time.test(next))day.operations.arrival=next;
+     if(/^(별관|숙소)출발$/.test(label)&&time.test(next)){day.operations.departure=next;day.operations.departureLabel=c.text.join(' ');}
+     if(label==='촬영종료'&&time.test(next))day.operations.end=next;
+    }
+   }
+   const ep=get(0),no=get(1);
+   if(!/^(?:0?[1-9]|1\d|20)$/.test(ep)||!/^\d{1,3}[A-Za-z]?(?:-\d+[A-Za-z]?)*$/.test(no)||cells.size<6)continue;
+   const completed=cells.size>=9&&[...cells.values()].every(item=>fills[item.fill]);
+   const omit=zone==='omit'||all.includes('OMIT');
+   const status=omit?'omit':zone==='missed'?'missed':zone==='normal'&&completed?'done':'pending';
+   const row={ep:+ep,no,place:get(2),type:get(3),time:get(4),cast:get(5),synopsis:get(8),pages:get(10),details:[get(5),get(6),get(7),get(8),get(9),get(10)].filter(Boolean),status,zone:zone==='omit'?'normal':zone};
+   if(day)day.rows.push(row);else sceneRows.push(row);
+   if(zone==='omit')zone='normal';
+  }
+  table=null;cell=null;
+ }
+ for(const entry of entries.filter(e=>/^Section\d+$/.test(e.name)).sort((a,b)=>Number(a.name.slice(7))-Number(b.name.slice(7)))){
+  for(const [tag,b] of records(await unpack(entry))){
+   const dv=new DataView(b.buffer,b.byteOffset,b.length);
+   if(tag===77){finishTable();if(stopped)break;table=new Map();}
+   else if(tag===72&&table&&b.length>=34){
+    const col=dv.getUint16(8,true),index=dv.getUint16(10,true);
+    if(!table.has(index))table.set(index,new Map());
+    cell={fill:dv.getUint16(32,true),text:[]};table.get(index).set(col,cell);
+   }else if(tag===67){
+    const text=decode(b);
+    if(/☆☆\s*남은 분량\s*☆☆/.test(text)){finishTable();stopped=true;break;}
+    const head=text.match(/^야외\s*(\d+회차|Test)\b/i)??text.match(/^야외\s*(\d+회차)$/);
+    if(head){round='야외 '+head[1];day=null;zone='normal';}
+    const date=text.match(/^((?:20)?\d{2})년\s*(\d+)월\s*(\d+)일\s*\(/);
+    if(round&&date){
+     const y=date[1].length===2?'20'+date[1]:date[1];
+     day={date:y+'-'+date[2].padStart(2,'0')+'-'+date[3].padStart(2,'0'),label:round,rows:[],operations:{}};
+     schedule.push(day);round=null;
+    }
+    if(cell&&text)cell.text.push(text);
+    else if(/^(?:\d+회차\s*)?미촬영$/.test(text))zone='missed';
+    else if(/^다음(?:회차|차|에)?\s*촬영$/.test(text))zone='carry';
+    else if(/^예비\s*촬영/.test(text))zone='reserve';
+    else if(/^OMIT(?:\s|$)/i.test(text))zone='omit';
+   }
+  }
+  finishTable();if(stopped)break;
+ }
+ if(schedule.length){
+  const days=schedule.filter(day=>day.rows.length);
+  if(!days.length)throw Error('촬영 날짜는 읽었지만 씬 행을 찾지 못했습니다.');
+  return {days};
+ }
+ if(sceneRows.length)return {scenes:sceneRows};
+ throw Error('회차·촬영일과 씬 번호를 읽지 못했습니다.');
+}
+
+</script></html>
