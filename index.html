@@ -24,6 +24,14 @@ const persisted=readStore(revisionsKey,null);
 if(persisted?.days?.length)days.splice(0,days.length,...persisted.days);
 if(persisted?.scenes?.length)scenes.splice(0,scenes.length,...persisted.scenes);
 let archive=persisted?.archive??[];
+for(const day of days)for(const row of day.rows){
+ if(typeof row.pages!=='string')continue;
+ const value=row.pages.match(/^(\d+(?:\.\d+)?)\r?\n[\s\S]+$/);
+ if(!value)continue;
+ const before=row.pages;
+ row.pages=value[1];
+ if(Array.isArray(row.details))row.details=row.details.map(text=>text===before?value[1]:text);
+}
 const rowKey=(day,row,index)=>day.date+'/'+day.label+'/'+row.id+(day.rows.filter(x=>x.id===row.id).length>1?'/'+index:'');
 const dayRows=day=>day.rows.map((row,index)=>({...row,day,key:rowKey(day,row,index)}));
 const history=new Map();
@@ -772,7 +780,7 @@ function renderWrap(day,source,base){
  }
 }
 
-const appVersion='iPad 웹앱 1.6';
+const appVersion='iPad 웹앱 1.7';
 function initialScheduleSource(day){
  if(day.label==='야외 19회차')return '학교 19회 수정.pdf';
  if(/^야외 2[0-9]회차$/.test(day.label))return '예정표 12.06 V.3';
@@ -903,7 +911,7 @@ render();async function parseHwpUpload(file){
    let n=head>>>20;
    if(n===4095){if(p+4>bytes.length)throw Error('HWP 레코드 오류');n=dv.getUint32(p,true);p+=4;}
    if(p+n>bytes.length)throw Error('HWP 레코드 길이 오류');
-   yield [head&1023,bytes.subarray(p,p+n)];p+=n;
+   yield [head&1023,bytes.subarray(p,p+n),(head>>>10)&1023];p+=n;
   }
  }
  function decode(bytes){
@@ -922,7 +930,7 @@ render();async function parseHwpUpload(file){
   const dv=new DataView(b.buffer,b.byteOffset,b.length);
   fills.push(b.length>=40&&Boolean(dv.getUint32(32,true)&1)&&b[36]>=235&&b[37]>=220&&b[38]<=55);
  }
- const schedule=[],sceneRows=[];let day=null,round=null,zone='normal',table=null,cell=null,stopped=false;
+ const schedule=[],sceneRows=[];let day=null,round=null,zone='normal',table=null,cell=null,tableLevel=-1,stopped=false;
  const time=/^(?:익일\s*)?\d{1,2}:\d{2}$/;
  function finishTable(){
   if(!table)return;
@@ -958,15 +966,16 @@ render();async function parseHwpUpload(file){
   table=null;cell=null;
  }
  for(const entry of entries.filter(e=>/^Section\d+$/.test(e.name)).sort((a,b)=>Number(a.name.slice(7))-Number(b.name.slice(7)))){
-  for(const [tag,b] of records(await unpack(entry))){
+  for(const [tag,b,level] of records(await unpack(entry))){
    const dv=new DataView(b.buffer,b.byteOffset,b.length);
-   if(tag===77){finishTable();if(stopped)break;table=new Map();}
+   if(tag===77){finishTable();if(stopped)break;table=new Map();tableLevel=level;}
    else if(tag===72&&table&&b.length>=34){
     const col=dv.getUint16(8,true),index=dv.getUint16(10,true);
     if(!table.has(index))table.set(index,new Map());
     cell={fill:dv.getUint16(32,true),text:[]};table.get(index).set(col,cell);
    }else if(tag===67){
     const text=decode(b);
+    if(level<=tableLevel)cell=null;
     if(/☆☆\s*남은 분량\s*☆☆/.test(text)){finishTable();stopped=true;break;}
     const head=text.match(/^야외\s*(\d+회차|Test)\b/i)??text.match(/^야외\s*(\d+회차)$/);
     if(head){round='야외 '+head[1];day=null;zone='normal';}
