@@ -609,7 +609,9 @@ exportButton.onclick=()=>{
  }
  const note=element('p','','hint');note.setAttribute('role','status');
  const cancel=element('button','닫기');cancel.onclick=()=>dialog.close();
- const download=element('button','한글 반영용 데이터 저장');
+ const download=element('button','한글 반영용 JSON 저장');
+ const scheduleFile=element('button','기촬영표 저장 (.hwpx)');
+ const scenesFile=element('button','씬정리표 저장 (.hwpx)');
  function selected(){
   const today=deviceToday();
   const scope=scheduleMode.value==='pick'?candidates.filter(day=>checkedDays.has(day)):candidates.filter(day=>day.date<today);
@@ -621,6 +623,8 @@ exportButton.onclick=()=>{
   const payload=collectExport(ready,scheduleEnabled.checked,sceneScope.value);
   note.textContent=(scheduleEnabled.checked?'기촬영표 '+ready.length+'회차 · ':'')+'씬정리표 '+payload.selection.sceneEpisodes.length+'개 부';
   if(pending.length&&(scheduleEnabled.checked||sceneScope.value==='updated'))note.textContent+=' · 완료 확인 필요 '+pending.map(day=>day.label).join(', ');
+  scheduleFile.disabled=!scheduleEnabled.checked||!ready.length;
+  scenesFile.disabled=!payload.selection.sceneEpisodes.length;
   download.disabled=!(payload.schedule.length||payload.workHours.length||payload.scenes.length||Object.keys(payload.operations).length);
  }
  scheduleMode.onchange=sceneScope.onchange=scheduleEnabled.onchange=refresh;
@@ -637,7 +641,12 @@ exportButton.onclick=()=>{
   }
   dialog.close();
  };
- dialog.append(element('h2','내보내기'),scheduleLabelEnabled,scheduleLabel,options,sceneLabel,note,download,cancel);
+ scheduleFile.onclick=()=>saveReportFile(buildShootReport('기촬영 스케줄표',shootReportGroups(selected().ready)),deviceToday()+'_기촬영스케줄표.hwpx');
+ scenesFile.onclick=()=>{
+  const payload=collectExport(selected().ready,false,sceneScope.value);
+  saveReportFile(buildShootReport('씬정리표',sceneReportGroups(payload.selection.sceneEpisodes)),deviceToday()+'_씬정리표.hwpx');
+ };
+ dialog.append(element('h2','내보내기'),scheduleLabelEnabled,scheduleLabel,options,sceneLabel,note,scheduleFile,scenesFile,download,cancel);
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
  document.body.append(dialog);refresh();dialog.showModal();
 };
@@ -990,7 +999,7 @@ function renderWrap(day,source,base){
  }
 }
 
-const appVersion='iPad 웹앱 3.3';
+const appVersion='iPad 웹앱 3.4';
 function initialScheduleSource(day){
  if(day.label==='야외 19회차')return '학교 19회 수정.pdf';
  if(/^야외 2[0-9]회차$/.test(day.label))return '예정표 12.06 V.3';
@@ -1064,6 +1073,92 @@ function zipHwpx(files){
  v.setUint32(0,0x06054b50,true);v.setUint16(8,directory.length,true);v.setUint16(10,directory.length,true);v.setUint32(12,directorySize,true);v.setUint32(16,offset,true);
  return new Blob([...parts,...directory,footer],{type:'application/hwp+zip'});
 }
+
+function saveReportFile(blob,name){
+ const url=URL.createObjectURL(blob),link=element('a');
+ link.href=url;link.download=name;
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function buildShootReport(title,groups){
+ const {sectionOpen,sectionProperties,...files}=excerptHwpxTemplate;
+ const safe=text=>String(text??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]).replace(/\r?\n/g,'<hp:lineBreak/>');
+ const run=(text,style=0)=>'<hp:run charPrIDRef="'+style+'"><hp:t>'+safe(text)+'</hp:t></hp:run>';
+ let id=1;
+ const para=(content,cut=false)=>'<hp:p id="'+(++id)+'" paraPrIDRef="0" styleIDRef="0" pageBreak="'+Number(cut)+'" columnBreak="0" merged="0">'+content+'</hp:p>';
+ const margin='<hp:cellMargin left="260" right="260" top="140" bottom="140"/>';
+ const table=(head,rows,widths)=>{
+  const entries=[{cells:head},...rows],width=widths.reduce((a,b)=>a+b,0);
+  const start='<hp:tbl id="'+(++id)+'" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="1" rowCnt="'+entries.length+'" colCnt="'+widths.length+'" cellSpacing="0" borderFillIDRef="3" noAdjust="0">';
+  const geometry='<hp:sz width="'+width+'" widthRelTo="ABSOLUTE" height="'+entries.length*1500+'" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/><hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:inMargin left="260" right="260" top="140" bottom="140"/>';
+  const rowsXml=entries.map(({cells,status},r)=>'<hp:tr>'+cells.map((value,col)=>{
+   const fill=r===0?6:status==='done'?7:status==='missed'?8:3;
+   const style=r===0?6:status==='omit'?12:0;
+   return '<hp:tc name="" header="'+Number(r===0)+'" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="'+fill+'"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">'+para(run(value,style))+'</hp:subList><hp:cellAddr colAddr="'+col+'" rowAddr="'+r+'"/><hp:cellSpan colSpan="1" rowSpan="1"/><hp:cellSz width="'+widths[col]+'" height="1500"/>'+margin+'</hp:tc>';
+  }).join('')+'</hp:tr>').join('');
+  return para('<hp:run charPrIDRef="0">'+start+geometry+rowsXml+'</hp:tbl></hp:run>');
+ };
+ const first='<hp:run charPrIDRef="0">'+sectionProperties+'</hp:run>';
+ let section=sectionOpen+para(first+run(title,5));
+ for(const [i,group] of groups.entries()){
+  section+=para(run(group.title,6),i>0);
+  for(const line of group.before??[])section+=para(run(line.text??line,line.red?11:0));
+  section+=table(group.head,group.rows,group.widths);
+  for(const line of group.after??[])section+=para(run(line));
+ }
+ const header=files['Contents/header.xml'];
+ const baseBorder=header.match(/<hh:borderFill id="3"[\s\S]*?<\/hh:borderFill>/)[0];
+ const extraBorders=['#E8EFEA','#FFFF00','#FF7777'].map((color,i)=>baseBorder.replace('id="3"','id="'+(6+i)+'"').replace('</hh:borderFill>','<hc:fillBrush><hc:winBrush faceColor="'+color+'" hatchColor="#000000" alpha="0"/></hc:fillBrush></hh:borderFill>')).join('');
+ const baseChar=header.match(/<hh:charPr id="0"[\s\S]*?<\/hh:charPr>/)[0];
+ const extraChars=baseChar.replace('id="0"','id="11"').replace('textColor="#000000"','textColor="#FF0000"')+baseChar.replace('id="0"','id="12"').replace('strikeout shape="NONE" color="#000000"','strikeout shape="SOLID" color="#D00000"');
+ files['Contents/header.xml']=header.replace('<hh:borderFills itemCnt="5">','<hh:borderFills itemCnt="8">').replace('</hh:borderFills>',extraBorders+'</hh:borderFills>').replace('<hh:charProperties itemCnt="11">','<hh:charProperties itemCnt="13">').replace('</hh:charProperties>',extraChars+'</hh:charProperties>');
+ const metadata='<?xml version="1.0" encoding="UTF-8"?><opf:package xmlns:opf="http://www.idpf.org/2007/opf/" version="" unique-identifier="" id=""><opf:metadata><opf:title>'+safe(title)+'</opf:title><opf:language>ko</opf:language></opf:metadata><opf:manifest><opf:item id="header" href="Contents/header.xml" media-type="application/xml"/><opf:item id="section0" href="Contents/section0.xml" media-type="application/xml"/></opf:manifest><opf:spine><opf:itemref idref="header" linear="yes"/><opf:itemref idref="section0" linear="yes"/></opf:spine></opf:package>';
+ return zipHwpx({mimetype:'application/hwp+zip',...files,'Contents/content.hpf':metadata,'Contents/section0.xml':section+'</hs:sec>'});
+}
+function shootReportGroups(selected){
+ const showTime=value=>value==null?'':clock.format(new Date(value));
+ const showRanges=entries=>entries.map(x=>showTime(x.start)+(x.end!=null?'~'+showTime(x.end):'~')).join(' / ');
+ return selected.map(day=>{
+  const source={...(opsSource[day.date]??{}),...(day.operations??{})};
+  const base=day.date+'/'+day.label;
+  const rows=orderedShootRows(day);
+  const records=rows.flatMap(row=>times[row.key]??[]);
+  const starts=records.map(row=>row.start).filter(Number.isFinite);
+  const ends=records.map(row=>row.end).filter(Number.isFinite);
+  const end=opsLog[base+'/shoot-wrap']??source.actualEnd??verifiedWrap[day.date];
+  const work=actualWorkHours(day);
+  const before=['현장 집결 '+(source.arrival??'—'),{text:'실제 촬영 종료 '+(end??'—'),red:Boolean(end)}];
+  if(work)before.push({text:'근로시간 ('+Math.floor(work.minutes/60)+'시간 '+work.minutes%60+'분)',red:true});
+  if(starts.length)before.push('실촬영 '+showTime(Math.min(...starts))+(ends.length?'~'+showTime(Math.max(...ends)):'~'));
+  const after=[];
+  for(const [key,label] of [['lunch','점심'],['dinner','저녁']]){
+   const manual=opsLog[base+'/meal/'+key];
+   const value=manual?showRanges(manual):(source.meals?.[key]??[]).map(x=>x.start+'~'+x.end).join(' / ');
+   if(value)before.push(label+' '+value);
+  }
+  const calls=opsRows(source,'calls',opsLog[base+'/entries/calls']??[]);
+  if(calls.length)after.push('콜타임');
+  for(const row of calls){
+   const key=base+'/call/'+row.role.replace(/\s+/g,'');
+   const actual=opsLog[key];
+   after.push(row.role+' · IN '+(opsLog[key+'/in']??row.in??'')+' · FINISH '+(opsLog[key+'/finish']??row.finish??'')+' · OUT '+(actual?showTime(actual):(opsLog[key+'/out']??row.out??'')));
+  }
+  const gear=opsLog[base+'/actual-gear'];
+  const imported=(source.dept?.gear??[]).filter(row=>row.equipment).map(row=>row.text.replace(/^┗\s*/,''));
+  if(gear||imported.length)after.push('사용 장비 · '+(gear||imported.join(' / ')));
+  return {title:day.date+' · '+day.label,before,after,head:['부·씬','장소 / 내용','촬영 상태','실촬영 시간'],widths:[5500,21000,6500,12000],
+   rows:rows.map(row=>({status:statusOf(row),cells:[row.ep+'부 #'+row.no,[row.place,row.synopsis].filter(Boolean).join('\n'),labels[statusOf(row)],showRanges(times[row.key]??[])]}))};
+ });
+}
+function sceneReportGroups(episodes){
+ return episodes.map(episode=>({title:episode+'부',head:['씬','장소 / 내용','촬영 상태','P'],widths:[4400,26300,7300,7000],
+  rows:scenes.filter(row=>row.ep===episode).map(row=>{
+   const status=sceneStatus(row);
+   const dates=[...new Set((history.get(row.id)??[]).filter(entry=>statusOf(entry)==='done').map(entry=>entry.day.date.slice(5).replace('-','.')))];
+   return {status,cells:[row.no,[row.place,row.synopsis].filter(Boolean).join('\n'),labels[status],dates.join(' / ')]};
+  })}));
+}
+
 function buildExcerptHwpx(paper){
  const xml=text=>String(text).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[ch]);
  const run=(text,style=0)=>'<hp:run charPrIDRef="'+style+'"><hp:t>' +xml(text).replace(/\t/g,'<hp:tab width="4000" leader="0" type="0"/>').replace(/\n/g,'<hp:lineBreak/>')+'</hp:t></hp:run>';
