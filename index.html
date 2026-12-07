@@ -920,7 +920,7 @@ function renderWrap(day,source,base){
  }
 }
 
-const appVersion='iPad 웹앱 2.7';
+const appVersion='iPad 웹앱 2.8';
 function initialScheduleSource(day){
  if(day.label==='야외 19회차')return '학교 19회 수정.pdf';
  if(/^야외 2[0-9]회차$/.test(day.label))return '예정표 12.06 V.3';
@@ -1095,11 +1095,14 @@ function bindScriptFiles(file,status,onSaved){
   if(!files.length)return;
   file.disabled=true;status.textContent='대본을 불러오는 중…';
   const errors=[],loaded=[],next={...scriptSources};
-  const batch=files.map(source=>({source,episode:Number(source.name.match(/(?:^|[^0-9])(0?[1-9]|1[0-9]|20)\s*(?:부|화)(?!\d)/)?.[1])}));
+  const batch=files.map(source=>{
+   const name=source.name.normalize('NFKC').trim();
+   return {source,name,episode:Number(name.match(/(?:^|[^0-9])(0?[1-9]|1[0-9]|20)\s*(?:부|화)(?!\d)/)?.[1])};
+  });
   try{
-   for(const {source,episode} of batch){
+   for(const {source,name,episode} of batch){
     try{
-     if(!episode||!/\.hwp$/i.test(source.name))throw Error('파일명에 부 번호가 있는 HWP를 선택해 주세요.');
+     if(!episode||!/\.hwp$/i.test(name))throw Error('파일명에 부 번호가 있는 HWP를 선택해 주세요.');
      if(batch.filter(item=>item.episode===episode).length>1)throw Error('같은 부의 대본이 여러 개 선택됐습니다. 사용할 파일 하나를 골라 주세요.');
      const scenes=indexExcerptScenes(await parseHwpUpload(source,true));
      if(!Object.values(scenes).some(scene=>scene?.lines.some(line=>line.trim())))throw Error('씬 제목과 본문을 찾지 못했습니다.');
