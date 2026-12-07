@@ -740,8 +740,6 @@ function renderOps(day){
  if(ops.hidden)return;
  const source={...(opsSource[day.date]??{}),...(day.operations??{})};
  const base=day.date+'/'+day.label;
- const arrivalKey=base+'/actual-arrival';
- const actualArrival=opsLog[arrivalKey]??source.arrival;
  const arrival=minutesOf(source.arrival);
  renderWrap(day,source,base);
  $('day-facts').replaceChildren();
@@ -750,14 +748,7 @@ function renderOps(day){
   cell.append(element('dt',label),element('dd',value||'미기재'));
   $('day-facts').append(cell);
  }
- const actual=element('div');
- actual.append(element('dt','실제 현장 집결'));
- const field=opsTime('실제 현장 집결',actualArrival??'');
- field.input.onchange=()=>{
-  if(!field.normalize()){field.input.reportValidity();return;}
-  saveOps(arrivalKey,field.input.value||null);renderOps(day);
- };
- const fieldBox=element('dd');fieldBox.append(field.input);actual.append(fieldBox);$('day-facts').append(actual);
+
  $('ops-tabs').replaceChildren();
  for(const [key,label] of Object.entries(opsTabs)){
   const button=element('button',label);
@@ -882,7 +873,7 @@ function labelOfMinutes(total){
 }
 function actualWorkHours(day,source={...(opsSource[day.date]??{}),...(day.operations??{})}){
  const base=day.date+'/'+day.label;
- const arrival=opsLog[base+'/actual-arrival']??source.arrival;
+ const arrival=source.arrival;
  const end=opsLog[base+'/shoot-wrap']??source.actualEnd??verifiedWrap[day.date];
  const start=minutesOf(arrival),finish=minutesOf(end);
  if(start===null||finish===null||finish<start)return null;
@@ -905,7 +896,7 @@ function renderWrap(day,source,base){
  const recordNow=element('button','지금 종료 기록');recordNow.type='button';
  form.append(time,nextLabel,save,recordNow);
  const commit=value=>{
-  const end=minutesOf(value),arrival=minutesOf(opsLog[base+'/actual-arrival']??source.arrival);
+  const end=minutesOf(value),arrival=minutesOf(source.arrival);
   if(end===null||(arrival!==null&&end<arrival)){
    $('message').textContent='실제 종료가 집결보다 이릅니다. 자정 이후라면 익일을 선택하세요.';
    return;
@@ -939,7 +930,7 @@ function renderWrap(day,source,base){
  }
 }
 
-const appVersion='iPad 웹앱 3.1';
+const appVersion='iPad 웹앱 3.2';
 function initialScheduleSource(day){
  if(day.label==='야외 19회차')return '학교 19회 수정.pdf';
  if(/^야외 2[0-9]회차$/.test(day.label))return '예정표 12.06 V.3';
