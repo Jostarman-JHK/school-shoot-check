@@ -20,7 +20,7 @@ main{max-width:1540px;padding:18px clamp(12px,2.8vw,36px)}main>nav{display:flex;
 #excerpt-tools{margin:8px 0}.excerpt-dialog{width:min(94vw,940px);max-height:94vh;border:1px solid #aab7ad;border-radius:12px;padding:0}.excerpt-dialog::backdrop{background:#152a2399}
 .excerpt-toolbar{position:sticky;top:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:#ecf3ed;border-bottom:1px solid #becabe}.excerpt-status{flex-basis:100%;margin:0}.excerpt-toolbar label{max-width:100%}.excerpt-toolbar input{max-width:100%}
 .excerpt-paper{background:white;color:#111;padding:clamp(14px,5vw,48px);font-family:serif}.excerpt-paper h1{font-family:system-ui,sans-serif;font-size:clamp(17px,3vw,26px);margin:0 0 24px}.excerpt-paper h2{font-family:system-ui,sans-serif;font-size:16px;margin:23px 0 14px;break-after:avoid}.excerpt-date{background:#caeadb}
-.excerpt-line{display:grid;grid-template-columns:5.3em minmax(0,1fr);gap:.6em;margin:0;line-height:1.6;break-inside:avoid}.excerpt-gap{height:.75em}.excerpt-cut{background:#ffeb42;width:max-content;height:max-content}.excerpt-missing{color:#aa2222}
+.excerpt-line>span:last-child{white-space:pre-wrap;tab-size:4}.excerpt-line{display:grid;grid-template-columns:5.3em minmax(0,1fr);gap:.6em;margin:0;line-height:1.6;break-inside:avoid}.excerpt-gap{height:.75em}.excerpt-cut{background:#ffeb42;width:max-content;height:max-content}.excerpt-missing{color:#aa2222}
 @page excerpt{size:A4;margin:18mm 16mm;@bottom-center{content:"- " counter(page) " -"}}
 @media print{body:has(.excerpt-dialog[open])> :not(.excerpt-dialog){display:none!important}.excerpt-dialog[open]{position:static;display:block;width:100%;max-width:none;max-height:none;overflow:visible;border:0;margin:0}.excerpt-dialog::backdrop,.excerpt-toolbar,.excerpt-match{display:none!important}.excerpt-paper{padding:0;page:excerpt}.excerpt-paper h1{font-size:18pt}.excerpt-line{font-size:11pt}}
 </style><div id="dates" class="dates"></div><h2 id="heading"></h2><section id="episode-progress" aria-label="부별 촬영 진행률" hidden></section><div id="metrics" class="metrics" aria-live="polite"></div><p id="note" class="hint"></p><div id="message" role="status"></div><dl id="day-facts"></dl><div id="wrap-controls"></div><style>.tablet.single #shoot-left{display:none}#shoot-left{position:sticky;top:12px;min-width:0}#shoot-left .control{position:static}#meals{margin-top:10px;padding:12px}#meals h2{margin:0 0 8px;font-size:18px}.meal+.meal{margin-top:8px;border-top:1px solid #e1e7e2;padding-top:8px}.meal h3{font-size:14px;margin:0 0 5px}.meal-actions,.scene-move{display:flex;gap:5px;flex-wrap:wrap}.meal p{margin:5px 0}.scene-move button{min-width:36px;padding:4px 8px}.scene-fields{display:grid;grid-template-columns:80px minmax(120px,1fr) minmax(160px,2fr) 48px;gap:10px;margin:9px 0}.scene-fields dt{font-size:12px;font-weight:700;color:#365c4c}.scene-fields dd{margin:3px 0;overflow-wrap:anywhere}.scene-fields div:last-child{font-variant-numeric:tabular-nums}@media(max-width:760px){#shoot-left{position:static}.scene-fields{grid-template-columns:1fr 1fr}.scene-fields div:nth-child(3){grid-column:1/-1}}</style><style>#list article>details{margin:10px 0 0;border-top:1px solid #bbcbbf;padding-top:8px}#list article>details>summary{font-weight:740;padding:4px 0}.detail-sheet{background:#fff;border:1px solid #d5dfd6;border-radius:10px;margin:10px 0;padding:12px;color:#1d3228}.detail-sheet h3{font-size:15px;margin:0 0 10px}.detail-sheet h4{font-size:13px;margin:12px 0 6px;color:#355a48}.detail-facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.detail-facts>div{background:#f1f5f2;border-radius:7px;padding:8px;min-width:0}.detail-facts .detail-summary{grid-column:span 2}.detail-facts dt{font-size:12px;font-weight:750;color:#355a48}.detail-facts dd{margin:4px 0 0;line-height:1.45;overflow-wrap:anywhere}.detail-lines{margin:0;padding:0 0 0 25px}.detail-lines li{padding:6px 8px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #e7eee8}.detail-lines li:nth-child(odd){background:#f6f8f6}.detail-lines li::marker{color:#647a6d;font-size:12px}@media(max-width:600px){.detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><div id="tablet" class="tablet"><div id="shoot-left"><aside id="control" class="panel control" aria-label="선택한 씬 체크"></aside><section id="meals" class="panel" aria-label="식사 타임라인"></section></div><div><section id="list" class="panel" aria-label="씬 목록"></section></div></div><style>#day-facts[hidden],#wrap-controls[hidden]{display:none}</style><section id="special-scenes" class="panel" aria-labelledby="special-title"><h2 id="special-title">다음 회차 촬영 · 특이사항</h2><div id="special-list"></div></section><section id="operations" aria-label="촬영 운영"><details open><summary>콜타임 · 팀별 체크</summary><div id="ops-tabs" role="group" aria-label="촬영 운영 탭"></div><div id="ops-pane" class="panel"></div></details></section></div><section id="updates-panel" class="panel" hidden aria-labelledby="updates-heading"><h2 id="updates-heading">업데이트</h2><div class="version-line"><span>앱 현재 버전</span><strong id="app-version"></strong></div><div id="revision-slot"></div><div class="version-line" role="group" aria-label="적용 파일 종류"><button type="button" id="version-schedule" aria-pressed="true">스케줄표</button><button type="button" id="version-scenes" aria-pressed="false">씬정리표</button><button type="button" id="version-scripts" aria-pressed="false">대본</button></div><div id="script-upload" hidden></div><div class="version-table"><table><thead><tr id="versions-head"></tr></thead><tbody id="schedule-versions"></tbody></table></div></section></main>
@@ -920,7 +920,7 @@ function renderWrap(day,source,base){
  }
 }
 
-const appVersion='iPad 웹앱 2.9';
+const appVersion='iPad 웹앱 3.0';
 function initialScheduleSource(day){
  if(day.label==='야외 19회차')return '학교 19회 수정.pdf';
  if(/^야외 2[0-9]회차$/.test(day.label))return '예정표 12.06 V.3';
@@ -996,7 +996,7 @@ function zipHwpx(files){
 }
 function buildExcerptHwpx(paper){
  const xml=text=>String(text).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[ch]);
- const run=(text,style=0)=>'<hp:run charPrIDRef="'+style+'"><hp:t>'+xml(text)+'</hp:t></hp:run>';
+ const run=(text,style=0)=>'<hp:run charPrIDRef="'+style+'"><hp:t>' +xml(text).replace(/\t/g,'<hp:tab width="4000" leader="0" type="0"/>').replace(/\n/g,'<hp:lineBreak/>')+'</hp:t></hp:run>';
  const para=(runs,format=0)=>'<hp:p id="'+(++id)+'" paraPrIDRef="'+format+'" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'+runs+'</hp:p>';
  let id=0;
  const {sectionOpen,sectionProperties,...files}=excerptHwpxTemplate;
@@ -1004,11 +1004,7 @@ function buildExcerptHwpx(paper){
  for(const block of paper.querySelectorAll('section')){
   section+=para(run(''))+para(run(block.querySelector('h2').textContent,6));
   for(const row of block.querySelectorAll('.excerpt-line,.excerpt-gap,.excerpt-missing')){
-   if(row.classList.contains('excerpt-line')){
-    const [speaker,body]=row.children;
-    const prefix=speaker.textContent?speaker.textContent+'　':'　　';
-    section+=para(run(prefix+body.textContent));
-   }else section+=para(run(row.textContent));
+   section+=para(run(row.dataset.original??row.textContent));
   }
  }
  return zipHwpx({mimetype:'application/hwp+zip',...files,
@@ -1027,15 +1023,16 @@ function indexExcerptScenes(paragraphs){
   return entry;
  }
  for(const {style,text} of paragraphs){
-  const header=text.match(/^#\s*(\d{1,3}[A-Z]?(?:-\d+[A-Z]?)*)\s*[.．]\s*(.+)$/i);
-  if(header||(style===1&&text)){
+  const headingText=text.trim();
+  const header=headingText.match(/^#\s*(\d{1,3}[A-Z]?(?:-\d+[A-Z]?)*)\s*[.．]\s*(.+)$/i);
+  if(header||(style===1&&headingText)){
    const id=header?header[1].toUpperCase().replace(/^0+(?=\d)/,''):String(++sequence);
    if(header&&!id.includes('-'))sequence=Number(id.match(/^\d+/)[0]);
-   scene=add(id,header?.[2]??text);scene.id=id;part=null;subnumber=0;continue;
+   scene=add(id,header?.[2]??headingText);scene.id=id;part=null;subnumber=0;continue;
   }
   if(!scene)continue;
   scene.lines.push(text);
-  const sub=text.match(/^#\.?\s*(.+\((?:낮|밤|오전|오후|새벽|아침|저녁|해질녘)[^)]*\)\s*)$/);
+  const sub=headingText.match(/^#\.?\s*(.+\((?:낮|밤|오전|오후|새벽|아침|저녁|해질녘)[^)]*\)\s*)$/);
   if(sub&&!/인서트|플래시백|회상/.test(sub[1])){
    part=add(scene.id+'-'+(++subnumber),sub[1]);continue;
   }
@@ -1114,12 +1111,14 @@ function openExcerpt(day){
      block.append(change);
     }
     for(const line of script.lines){
-     if(!line.trim()){block.append(element('div','','excerpt-gap'));continue;}
+     if(!line.trim()){
+      const gap=element('div','','excerpt-gap');gap.dataset.original=line;block.append(gap);continue;
+     }
      const match=line.match(/^(\(컷\)|[가-힣A-Za-z0-9/· ]{1,12}(?:\([A-Za-z]+\))?)\t+(.+)$/);
-     const paragraph=element('p','','excerpt-line');
+     const paragraph=element('p','','excerpt-line');paragraph.dataset.original=line;
      const speaker=element('span',match?.[1]??'');
      if(match?.[1]==='(컷)')speaker.className='excerpt-cut';
-     paragraph.append(speaker,element('span',(match?.[2]??line).replace(/\t/g,' ')));
+     paragraph.append(speaker,element('span',match?.[2]??line));
      block.append(paragraph);
     }
    }
@@ -1276,9 +1275,9 @@ render();async function parseHwpUpload(file,scriptMode=false){
    const c=d.getUint16(i,true);
    if(c>=32){out+=String.fromCharCode(c);i+=2;}
    else if([1,2,3,4,5,6,7,8,9,11,12,14,15,16,17,18,21,22,23].includes(c)){if(c===9)out+=scriptMode?'\t':' ';i+=16;}
-   else i+=2;
+   else {if(scriptMode&&c===10)out+='\n';i+=2;}
   }
-  return out.trim();
+  return scriptMode?out:out.trim();
  }
  if(scriptMode){
   const paragraphs=[];
