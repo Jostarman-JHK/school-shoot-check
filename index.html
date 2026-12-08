@@ -1161,15 +1161,42 @@ function sceneReportGroups(episodes){
 
 function buildExcerptHwpx(paper){
  const xml=text=>String(text).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[ch]);
- const run=(text,style=0)=>'<hp:run charPrIDRef="'+style+'"><hp:t>' +xml(text).replace(/\t/g,'<hp:tab width="4000" leader="0" type="0"/>').replace(/\n/g,'<hp:lineBreak/>')+'</hp:t></hp:run>';
+ const run=(text,style=0)=>'<hp:run charPrIDRef="'+style+'"><hp:t>'+xml(text).replace(/\t/g,'<hp:tab width="5950" leader="0" type="0"/>').replace(/\n/g,'<hp:lineBreak/>')+'</hp:t></hp:run>';
  const para=(runs,format=0)=>'<hp:p id="'+(++id)+'" paraPrIDRef="'+format+'" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'+runs+'</hp:p>';
  let id=0;
  const {sectionOpen,sectionProperties,...files}=excerptHwpxTemplate;
- let section=sectionOpen+para('<hp:run charPrIDRef="0">'+sectionProperties+'</hp:run>'+run(paper.querySelector('h1').textContent,5));
+ let header=files['Contents/header.xml'];
+ const base=header.match(/<hh:paraPr id="0"[\s\S]*?<\/hh:paraPr>/)[0];
+ const format=(id,{left=0,indent=0,before=0,after=0,align='LEFT',keep=0,tab=0}={})=>
+  base.replace('id="0" tabPrIDRef="0"','id="'+id+'" tabPrIDRef="'+tab+'"')
+   .replace('horizontal="JUSTIFY"','horizontal="'+align+'"').replace('keepWithNext="0"','keepWithNext="'+keep+'"')
+   .replace(/<hh:margin>[\s\S]*?<\/hh:margin>/g,(margin,offset)=> {
+    const scale=offset<base.indexOf('<hp:default>')?1:2;
+    return margin.replace(/<hc:(intent|left|prev|next) value="0"/g,(_,key)=>'<hc:'+key+' value="'+({intent:indent,left,prev:before,next:after}[key]*scale)+'"');
+   });
+ const styles=[format(21,{align:'CENTER',after:1700,keep:1}),format(22,{before:1100,after:1450,keep:1}),
+  format(23,{left:5950}),format(24,{left:5950,indent:-5950,tab:3})];
+ header=header.replace('<hh:paraProperties itemCnt="21">','<hh:paraProperties itemCnt="25">').replace('</hh:paraProperties>',styles.join('')+'</hh:paraProperties>');
+ header=header.replace('<hh:tabProperties itemCnt="3">','<hh:tabProperties itemCnt="4">')
+  .replace('</hh:tabProperties>','<hh:tabPr id="3" autoTabLeft="0" autoTabRight="0"><hh:tabItem pos="5950" type="LEFT" leader="NONE"/></hh:tabPr></hh:tabProperties>');
+ const titleStyle=header.match(/<hh:charPr id="5"[\s\S]*?<\/hh:charPr>/)[0].replace('#2E74B5','#000000');
+ const color=(id,fill)=>titleStyle.replace('id="5"','id="'+id+'"').replace('shadeColor="none"','shadeColor="'+fill+'"');
+ const cut=header.match(/<hh:charPr id="0"[\s\S]*?<\/hh:charPr>/)[0].replace('id="0"','id="13"').replace('shadeColor="none"','shadeColor="#FFFF00"');
+ files['Contents/header.xml']=header.replace(/<hh:charPr id="5"[\s\S]*?<\/hh:charPr>/,titleStyle)
+  .replace('<hh:charProperties itemCnt="11">','<hh:charProperties itemCnt="14">')
+  .replace('</hh:charProperties>',color(11,'#D5F2E9')+color(12,'#FFFF00')+cut+'</hh:charProperties>');
+ const title=[...paper.querySelector('h1').childNodes].map(node=>run(node.textContent,node.matches?.('.excerpt-date')?11:node.matches?.('mark')?12:5)).join('');
+ let section=sectionOpen+para('<hp:run charPrIDRef="0">'+sectionProperties+'</hp:run>'+title,21);
  for(const block of paper.querySelectorAll('section')){
-  section+=para(run(''))+para(run(block.querySelector('h2').textContent,6));
-  for(const row of block.querySelectorAll('.excerpt-line,.excerpt-gap,.excerpt-missing')){
-   section+=para(run(row.dataset.original??row.textContent));
+  section+=para(run(block.querySelector('h2').textContent,6),22);
+  const rows=[...block.querySelectorAll('.excerpt-line,.excerpt-gap,.excerpt-missing')];
+  const first=rows.findIndex(row=>!row.classList.contains('excerpt-gap'));
+  const last=rows.findLastIndex(row=>!row.classList.contains('excerpt-gap'));
+  for(const row of rows.slice(first,last+1)){
+   const [speaker,body]=row.children;
+   section+=speaker?.textContent
+    ?para(run(speaker.textContent,speaker.classList.contains('excerpt-cut')?13:0)+run('\t'+body.textContent),24)
+    :para(run(body?.textContent??row.textContent),23);
   }
  }
  return zipHwpx({mimetype:'application/hwp+zip',...files,
